@@ -1,0 +1,27 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Outputs
+out/
+*.pptx.tmp
+*.pdf.tmp
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.local
+*.key
+
+# Node (for mermaid-cli if ever installed locally)
+node_modules/
