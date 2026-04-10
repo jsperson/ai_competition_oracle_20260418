@@ -1,0 +1,13 @@
+{
+  "product_name": "TestProduct",
+  "tagline": "Testing the theme swap pipeline",
+  "colors": {
+    "primary": "#1A3C5E",
+    "secondary": "#2E86AB",
+    "accent": "#F18F01",
+    "text": "#1B1B1B",
+    "background": "#FFFFFF"
+  },
+  "font_family": "Inter",
+  "logo_path": null
+}
