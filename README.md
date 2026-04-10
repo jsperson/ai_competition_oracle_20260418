@@ -52,10 +52,16 @@ Challenge-agnostic framework for the Oracle (business/synthesis) track. Generate
   - Would you invest based on this pitch? If not, what's missing?
 - Give feedback: "P&L looks aggressive in Q2" or "the differentiator is weak, lean harder on X." 5-10 minutes.
 
-#### Minutes 75–100: Deliverable Production
+#### Minutes 75–95: Deliverable Production
 
 - **You:** Do nothing.
 - **Claude:** Generating slide copy, filling templates, rendering Mermaid diagram, running fill scripts.
+
+#### Minutes 95–100: Visual Generation
+
+- **Claude:** Generates 1-2 tailored image prompts based on the product and color palette (see `prompts/05b_visuals.md`).
+- **You:** Generate images in Gemini, ChatGPT, or whatever's handy. Save as JPEGs to `out/visuals/`. ~3 minutes.
+- **Claude:** Inserts images into the deck via python-pptx.
 
 #### Minutes 100–110: Review & Polish
 
@@ -163,6 +169,7 @@ Prompts are Claude's playbook — each one handles a pipeline stage:
 03_synthesis.md   →  Single-source-of-truth content document
 04_pnl.md         →  Financial projection validation
 05_slides.md      →  Slide copy generation (NO BULLETS — visual patterns only)
+05b_visuals.md    →  Image prompts for Scott to generate externally (1-2 visuals)
 06_onepager.md    →  Executive summary copy
 07_workflow.md    →  Mermaid diagram generation
 08_polish.md      →  PowerPoint polish prompt for Claude in PowerPoint
