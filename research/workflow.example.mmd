@@ -1,0 +1,22 @@
+graph TD
+    A[Citizen Visits LaunchKS] --> B[Skills Assessment & Goal Setting]
+    B --> C{Pathway Match Found?}
+    C -->|Yes| D[Review Matched Programs]
+    C -->|No| E[Refer to Career Counselor]
+    D --> F{Barriers Identified?}
+    F -->|Transportation| G[Transit Assistance Referral]
+    F -->|Childcare| H[Childcare Subsidy Application]
+    F -->|Financial| I[WIOA Funding Check]
+    F -->|None| J[Direct Enrollment]
+    G --> J
+    H --> J
+    I --> J
+    E --> B
+    J --> K[Training Program Enrollment]
+    K --> L[Progress Monitoring & Coaching]
+    L --> M{Completed Program?}
+    M -->|Yes| N[Job Matching & Placement]
+    M -->|Struggling| O[Intervention & Support]
+    O --> L
+    N --> P[90-Day Retention Check]
+    P -.-> A

@@ -1,0 +1,47 @@
+# Example content file — based on November 2025 LaunchKS challenge
+# This validates the fill pipeline end-to-end
+
+product_name: "LaunchKS"
+tagline: "Connecting Every Kansan to Opportunity"
+
+slides:
+  2:
+    problem_bullets: |
+      • 70,000+ job openings statewide [Source: KansasWorks, 2025]
+      • Only 30.1% of Wichita adults hold a bachelor's degree [Source: Census, 2024]
+      • Citizens navigate 10+ fragmented workforce websites
+      • Transportation, childcare, and digital access barriers block training
+    solution_bullets: |
+      • AI-powered career pathway matching
+      • Unified program hub — all training in one search
+      • Barrier navigator for transportation, childcare, financial aid
+      • Direct API integration with KansasWorks, WSU Tech, Butler CC
+  3:
+    market_content: |
+      • TAM: $12B US workforce development market [Source: IBISWorld, 2025]
+      • SAM: $800M Central US region, government-funded programs
+      • SOM: $15M by Year 3 — Kansas + adjacent states
+      • CAGR: 8.2% driven by AI upskilling demand [Source: Deloitte, 2025]
+    diff_content: |
+      • Only platform purpose-built for Kansas ecosystem
+      • Direct API integrations, not link aggregation
+      • Barrier-aware: addresses transportation, childcare, digital access
+      • Government-backed: Kansas DOL partnership ensures trust
+  4:
+    pnl_table:
+      - ["Revenue", "$0", "$25K", "$80K", "$200K", "$1.2M", "$4M"]
+      - ["COGS", "$0", "$5K", "$12K", "$30K", "$180K", "$520K"]
+      - ["Gross Margin", "—", "80%", "85%", "85%", "85%", "87%"]
+      - ["OpEx", "$120K", "$120K", "$130K", "$150K", "$800K", "$1.5M"]
+      - ["EBITDA", "($120K)", "($100K)", "($62K)", "$20K", "$220K", "$1.98M"]
+  5:
+    funding_ask_number: "$1.5M"
+    funding_use_of_funds: |
+      • 50% Engineering & Product Development
+      • 25% Sales & Marketing
+      • 15% Operations & Partnerships
+      • 10% G&A and Reserve
+    funding_runway_team: |
+      • 18-month runway to $1M ARR
+      • Founding team: 20+ years data engineering + ML ops
+      • Advisory: Kansas DOL, WSU Tech, Workforce Alliance
