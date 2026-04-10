@@ -1,0 +1,24 @@
+# PawPath — One-Pager Executive Summary
+
+product_name: "PawPath"
+tagline: "Trusted pet care, one tap away"
+
+slides:
+  1:
+    onepager_title: "PawPath — Executive Summary"
+    onepager_problem: |
+      86.9M US households own pets, spending $30.3B annually on care services. Yet finding trustworthy care remains fragmented — owners juggle multiple apps, rely on lightly-vetted gig platforms, and have no integrated path from daily care to veterinary guidance. 42% of pet owners report delaying travel because they can't find reliable care.
+    onepager_solution: |
+      PawPath is an AI-powered marketplace connecting pet owners with background-checked, certified local providers across walking, sitting, grooming, and veterinary telehealth. Our matching engine profiles each pet's temperament and health needs, pairing them with specialized providers. Built-in vet telehealth means a provider can flag a concern and connect to a licensed vet in minutes.
+    onepager_why_now: |
+      23M pets adopted during COVID created unprecedented demand. Hybrid work schedules make care needs irregular. AI matching and telehealth infrastructure have matured enough to deliver the trust layer existing platforms lack. The market is growing at 6.2% CAGR with vet telehealth at 19.4%.
+    onepager_pnl: |
+      Y1: $965K GMV · $180K Rev · (238K) EBITDA
+      Y2: $4.2M GMV · $780K Rev · ($15K) EBITDA
+      Y3: $14M GMV · $2.5M Rev · $625K EBITDA
+      15% take rate · 81% gross margin by Y3
+    onepager_ask_number: "$750K SEED"
+    onepager_ask_detail: |
+      50% Engineering · 25% Marketing · 15% Ops · 10% G&A
+      18-month runway → 500 providers, 5K owners, 3 metros
+    onepager_citations: "Sources: APPA (2024), IBISWorld (2025), ASPCA (2023), Mordor Intelligence (2025), Grand View Research (2025)"

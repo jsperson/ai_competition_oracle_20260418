@@ -66,7 +66,14 @@ Challenge-agnostic framework for the Oracle (business/synthesis) track. Generate
   - Anything a judge would notice in 30 seconds of scanning
 - Tell Claude what's wrong. Claude fixes it.
 
-#### Minutes 110–120: Theme Swap
+#### Minutes 110–115: Claude in PowerPoint Polish
+
+- **Claude:** Generates a tailored polish prompt for the deck (see `prompts/08_polish.md`).
+- **You:** Paste the prompt into Claude in PowerPoint in PowerPoint. Review suggestions, accept what looks good.
+- This handles the fine visual details: alignment, spacing, shadows, gradients, consistent styling.
+- **If Claude in PowerPoint isn't available:** Use the manual polish checklist in `prompts/08_polish.md`.
+
+#### Minutes 115–120: Theme Swap
 
 - **You:** Check with Kelly/DJ — do they have brand colors yet?
   - **If yes:** Tell Claude the hex values. Claude updates `team/theme.json` and runs `swap_theme.py`. 10 seconds. Done.
@@ -114,20 +121,25 @@ Why two-stage (content fill + theme swap)? `python-pptx` cannot change theme col
 
 All templates use marker colors (`#FF00FF` primary, `#00FFFF` secondary, `#FFFF00` accent). These get swapped with real brand colors via `swap_theme.py`.
 
+**Professional templates** (pre-downloaded before competition) are stored in `templates/professional/`. These have real visual design and use standard PowerPoint slide layouts. See `templates/TEMPLATE_STRATEGY.md` for the full strategy.
+
 ### Scripts
 
 | Script | What It Does |
 |---|---|
 | `render.py` | Master orchestrator — runs fill + diagram + theme swap in one command |
-| `fill_deck.py` | Fills any template from a YAML content file |
+| `fill_presentation.py` | **Primary:** Fills any professional template using standard slide layouts |
+| `fill_deck.py` | Legacy: fills marker-color templates from YAML content |
+| `analyze_template.py` | Inspects any .pptx — reports layouts, placeholders, usability |
 | `render_diagram.py` | Mermaid .mmd → PNG → diagram_frame.pptx |
 | `swap_theme.py` | XML find/replace of marker colors with theme.json colors |
-| `build_templates.py` | Regenerates all templates programmatically |
+| `build_templates.py` | Regenerates programmatic templates (marker-color fallback) |
 
 ### Reference Library
 
 | File | Contents |
 |---|---|
+| `reference/slide_design_guide.md` | **Slide design best practices — NO BULLET LISTS, visual patterns, typography, color, layout** |
 | `reference/pnl_skeletons/saas.md` | SaaS P&L shape, metrics, benchmarks |
 | `reference/pnl_skeletons/marketplace.md` | Marketplace/platform P&L |
 | `reference/pnl_skeletons/hardware.md` | Physical product P&L |
@@ -150,9 +162,10 @@ Prompts are Claude's playbook — each one handles a pipeline stage:
 02_research.md    →  Web research, market data, citations
 03_synthesis.md   →  Single-source-of-truth content document
 04_pnl.md         →  Financial projection validation
-05_slides.md      →  Slide copy generation
+05_slides.md      →  Slide copy generation (NO BULLETS — visual patterns only)
 06_onepager.md    →  Executive summary copy
 07_workflow.md    →  Mermaid diagram generation
+08_polish.md      →  PowerPoint polish prompt for Claude in PowerPoint
 ```
 
 ---

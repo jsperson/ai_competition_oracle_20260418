@@ -157,6 +157,9 @@ def fill_deck(template_path, content_path, output_path):
 
         slide = prs.slides[slide_idx]
 
+        if slide_data is None:
+            continue
+
         for placeholder_name, value in slide_data.items():
             shape = find_shape(slide, placeholder_name)
 

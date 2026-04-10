@@ -1,0 +1,24 @@
+graph TD
+    A[Pet Owner Opens App] --> B[Select Service Type]
+    B --> C{Service?}
+    C -->|Walk / Sit| D[Submit Booking Request + Pet Profile]
+    C -->|Grooming| D
+    C -->|Vet Telehealth| E[Connect to Licensed Vet]
+    D --> F[AI Matches Top 3 Providers]
+    F --> G[Owner Selects Provider]
+    G --> H[Provider Confirms Booking]
+    H --> I[Service Performed]
+    I --> J[Provider Submits Care Report]
+    J --> K{Health Concern?}
+    K -->|Yes| E
+    K -->|No| L[Owner Rates & Reviews]
+    E --> M{Emergency?}
+    M -->|Yes| N[Escalate to Emergency Clinic]
+    M -->|No| O[Vet Provides Guidance]
+    O --> L
+    N --> L
+    L --> P[Payment Processed — 15% Platform Fee]
+    P --> Q{Quality Score < 4.0?}
+    Q -->|Yes| R[Provider Review & Retraining]
+    Q -->|No| S[Booking Complete]
+    R -.-> S

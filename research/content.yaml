@@ -1,0 +1,54 @@
+# PawPath — 7-Slide Investor Pitch Deck
+# Built from deck_flex.pptx (title + 5 content + closing)
+
+product_name: "PawPath"
+tagline: "Trusted pet care, one tap away"
+
+slides:
+  2:
+    header_title: "Pet Owners Deserve Better Than Guesswork"
+    content_area: |
+      • 86.9M US households own pets — $30.3B spent on care services [Source: APPA/IBISWorld, 2025]
+      • 42% of pet owners delay travel due to unreliable care options [Source: APPA, 2024]
+      • Existing platforms (Rover, Wag) rely on self-reported reviews — no real vetting
+      • Owners juggle 3-4 apps for walking, sitting, grooming, and vet advice
+      • No platform integrates daily care with veterinary oversight
+  3:
+    header_title: "PawPath: One Platform, Complete Pet Care"
+    content_area: |
+      • AI-powered marketplace connecting owners with vetted local providers
+      • Full spectrum: walking, sitting, grooming, veterinary telehealth
+      • Every provider passes background check + pet first aid certification + in-person assessment
+      • Smart matching: pet temperament profile → provider specialty + availability
+      • Built-in vet telehealth: provider flags concern → instant vet consult → emergency escalation
+  4:
+    header_title: "$30B Market, Fragmented and Ready for Disruption"
+    content_area: |
+      • TAM: $30.3B — US pet care services [Source: IBISWorld, 2025]
+      • SAM: $8.2B — Pet sitting, walking, grooming in metro areas 100K+ [Source: IBISWorld, 2025]
+      • SOM: $12M by Year 3 — Kansas + adjacent metros [Source: bottom-up model]
+      • Pet services CAGR: 6.2%; Vet telehealth CAGR: 19.4% [Sources: IBISWorld, Mordor Intelligence]
+      • 23M pets adopted during COVID — demand wave still building [Source: ASPCA, 2023]
+  5:
+    header_title: "Path to Profitability by Year 3"
+    content_area: |
+      Y1 Q1: GMV $45K | Rev $8K | GM 63% | EBITDA ($80K)
+      Y1 Q2: GMV $120K | Rev $22K | GM 68% | EBITDA ($75K)
+      Y1 Q3: GMV $280K | Rev $52K | GM 73% | EBITDA ($57K)
+      Y1 Q4: GMV $520K | Rev $98K | GM 76% | EBITDA ($26K)
+      Year 2: GMV $4.2M | Rev $780K | GM 78% | EBITDA ($15K)
+      Year 3: GMV $14M | Rev $2.5M | GM 81% | EBITDA $625K
+  6:
+    header_title: "$750K to Launch the Trusted Standard in Pet Care"
+    content_area: |
+      • 50% Engineering & Product — platform, AI matching, vet telehealth integration
+      • 25% Sales & Marketing — provider onboarding, owner acquisition, local partnerships
+      • 15% Operations — background check program, provider certification, support
+      • 10% G&A & Reserve
+      • 18-month runway through breakeven trajectory
+      • Milestones: 500 vetted providers · 5,000 active owners · $4M+ annualized GMV · 3 metro markets
+  7:
+    closing_cta: "PawPath"
+    closing_contact: |
+      Trusted pet care, one tap away
+      scott@pawpath.com
