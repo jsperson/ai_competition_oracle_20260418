@@ -37,9 +37,11 @@ Pick the closest P&L skeleton:
 | Hybrid | Pick primary + note secondary revenue stream |
 
 ### 3. Is there a dataset provided?
-- **Yes → Dataset mode.** Use `prompts/01b_ingest.md` to process data first, then research.
-- **No → Research mode.** Use `prompts/02_research.md` to gather data from web sources.
-- **Both** (dataset + research needed) → Ingest first, then supplement with research.
+- **Static files (CSV, PDF, Excel) → File mode.** Use `prompts/01b_ingest.md` to process data first, then research.
+- **Live API endpoints → API mode.** Use `prompts/01c_api_ingest.md` to pull and catalog data.
+- **Both files + APIs →** Run both `01b` and `01c` in parallel.
+- **No data → Research mode.** Use `prompts/02_research.md` to gather data from web sources.
+- **Data + research needed →** Ingest first, then supplement with research.
 
 ### 4. What analysis frameworks apply?
 Check all that fit:
@@ -61,13 +63,40 @@ Given the deliverables, propose a time split. Standard template:
 | Theme swap + final render | 5 | After Kelly/DJ drop colors |
 | **Total** | ~120 min | Leave buffer for surprises |
 
-### 6. Output
+### 6. What financial framing does the challenge need?
+
+| Challenge says... | Use |
+|---|---|
+| "Build a business" / "investor pitch" / "funding ask" / "3-year projection" | `prompts/04_pnl.md` (startup/investor) |
+| "Allocate $X" / "budget" / "how would you spend" / government contract | `prompts/04b_budget.md` (fixed-fund allocation) |
+| "Demonstrate ROI" / "justify renewal" / "prove viability" | `prompts/04c_roi.md` (renewal/impact) |
+| Combination | Use multiple — they're complementary |
+
+### 7. Does the challenge need a timeline or a workflow (or both)?
+
+| Challenge asks for... | Use |
+|---|---|
+| Process flow, escalation path, how-it-works | `prompts/07_workflow.md` (flowchart) |
+| 30/60/90-day plan, execution roadmap, phased timeline | `prompts/07b_timeline.md` (Gantt/timeline) |
+| Both | Use both |
+
+### 8. Should we build a dashboard?
+
+A dashboard is worth building when there's data to visualize — numbers, trends, comparisons. Skip if the challenge is purely qualitative.
+
+- **Yes** → `prompts/05d_dashboard.md` during Phase 5. Note which chart types match the data (line for trends, doughnut for allocation, bar for comparison).
+- **No** → Skip. Don't build a dashboard just to have one.
+
+### 9. Output
 State the plan clearly:
 ```
 TRIAGE RESULT:
 - Deliverables: [list with template assignments]
 - Business type: [type] → [skeleton file]
-- Data mode: [dataset / research / both]
+- Data mode: [files / APIs / both / research only]
+- Financial framing: [investor / budget allocation / ROI / combo]
+- Diagram type: [workflow / timeline / both / none]
+- Dashboard: [yes — chart types: line, doughnut, etc. / no]
 - Frameworks: [list]
 - Time plan: [as above, adjusted]
 - Key risk: [one thing most likely to go wrong]

@@ -1,24 +1,17 @@
-# Prompt 05b — Visual Generation
+# Prompt 05b — Visual Generation (Nano Banana Pro)
 
-**When:** After slide copy is finalized (minute 85-95)
-**Time budget:** 10 minutes (prompt generation instant, Scott generates images externally)
-**Input:** `research/synthesis.md` + slide copy from `05_slides.md`
+**When:** After slide copy is finalized (during Phase 5)
+**Time budget:** 5-10 minutes (generation is fast, iteration adds time)
+**Input:** `research/synthesis.md` + slide copy from `05_slides.md` + `team/theme.json` (if available)
 **Output:** 1-2 JPEG images saved to `out/visuals/`
+**Tool:** Gemini API via Nano Banana Pro (`gemini-3-pro-image-preview`)
+**Requires:** `GEMINI_API_KEY` environment variable set
 
 ---
 
 ## Why Visuals Matter
 
-A single strong image on the title slide or solution slide elevates the entire deck from "AI-generated" to "polished pitch." Judges notice. But more than 2 images is diminishing returns on a 5-hour timeline — don't overdo it.
-
----
-
-## How It Works
-
-1. **Claude generates tailored image prompts** based on the product, industry, and color palette
-2. **Scott generates images externally** (Gemini, ChatGPT, Midjourney — whatever's available)
-3. **Scott saves JPEGs to `out/visuals/`** with descriptive names
-4. **Claude inserts them into the deck** via python-pptx or Scott drags them in manually
+A single strong image on the title slide elevates the entire deck from "AI-generated" to "polished pitch." Judges notice. But more than 2 images is diminishing returns — don't overdo it.
 
 ---
 
@@ -28,66 +21,130 @@ Pick **1-2** from this priority list:
 
 | Priority | Slide | Visual Type | Why |
 |----------|-------|-------------|-----|
-| 1 | Title (Slide 1) | Hero illustration or photo | First impression — sets the tone for everything |
-| 2 | Solution (Slide 3) | App mockup or product visual | Makes the product feel real, not hypothetical |
-| 3 | Problem (Slide 2) | Emotional photo | Only if the problem is visual (e.g., pollution, crowding) |
-| — | Other slides | Skip | Data slides (market, financials) work better with native charts |
+| 1 | Title (Slide 1) | Hero illustration or photo | First impression — sets the tone |
+| 2 | Solution (Slide 3) | App mockup or product visual | Makes the product feel real |
+| 3 | Problem (Slide 2) | Emotional photo | Only if the problem is visual |
+| — | Other slides | Skip | Data slides work better with charts |
 
-**Default:** Generate prompts for title hero + solution mockup unless the challenge suggests otherwise.
+**Default:** Title hero + solution mockup.
 
 ---
 
-## Prompt Generation Template
+## Step 1: Build the Image Prompts
 
-When generating prompts for Scott, follow this structure:
+Read the product name, industry, and color palette from synthesis.md and theme.json. Construct prompts using these formulas:
 
-### Title Slide Hero Image
-
-```
-Aspect ratio: 16:9
-Style: [Match industry vibe — warm illustration for consumer, clean/minimal for B2B, bold for marketplace]
-```
+### Title Slide Hero
 
 **Prompt formula:**
-> A [style] of [subject relevant to product]. [Color palette from theme.json or deck colors] color palette with [accent color] accents. [Mood/feel] — suitable as a pitch deck hero image with space on the [left/right] side for text overlay. No text in the image.
+> A [style] of [subject relevant to product]. [Brand colors] color palette with [accent] accents. [Mood] — suitable as a pitch deck hero image with space on the [left/right] for text overlay. No text in the image.
 
-**Example (pet care):**
-> A warm, stylized illustration of a happy golden retriever sitting next to its smiling owner on a sunlit front porch. Modern flat illustration style with soft gradients, navy blue (#1A3C5E) and teal (#2E86AB) color palette with orange (#F18F01) accents. Clean, minimal background with subtle geometric shapes. Friendly, trustworthy, premium feel — suitable as a pitch deck hero image with space on the left side for text overlay. No text in the image.
-
-### Solution Slide — App Mockup
-
-```
-Aspect ratio: 9:16 (portrait phone) or 16:9 (landscape with phone)
-Style: Photorealistic phone, illustrated/clean UI
-```
+### Solution Slide Mockup
 
 **Prompt formula:**
-> A clean, modern smartphone mockup showing a [product type] app interface. The screen displays [key UI element relevant to the product's core action]. [Primary color] header bar with [secondary color] accent elements. Minimal UI design with generous whitespace, rounded corners, sans-serif typography. Floating phone with subtle shadow on white background. No real brand names or logos.
+> A clean, modern smartphone mockup showing a [product type] app interface. The screen displays [key UI element]. [Primary color] header bar with [secondary color] accents. Minimal UI, rounded corners, sans-serif typography. Floating phone with subtle shadow on white background. No real brand names or logos.
 
-**Example (pet care):**
-> A clean, modern smartphone mockup showing a pet care booking app interface. The screen displays a provider card with a 4.8 star rating, provider photo, "Book Now" button in orange (#F18F01), and a pet profile thumbnail. Navy blue (#1A3C5E) header bar with teal (#2E86AB) accent elements. Minimal UI design with generous whitespace, rounded corners, sans-serif typography. Floating phone with subtle shadow on white background. No real brand names or logos.
+### Industry Style Guide
 
----
-
-## Industry-Specific Style Guide
-
-| Industry | Hero Style | Mood | Color Tendency |
-|----------|-----------|------|----------------|
-| Consumer/Lifestyle | Warm illustration, soft gradients | Friendly, approachable | Warm tones, orange/coral accents |
-| B2B/Enterprise | Clean photo or minimal illustration | Professional, trustworthy | Navy, blue, gray |
-| Healthcare/Wellness | Calm photo or gentle illustration | Caring, reliable | Green, teal, white |
-| Food/Agriculture | Rich photography or earthy illustration | Fresh, natural | Green, earth tones |
-| Fintech | Abstract geometric or clean minimal | Sophisticated, secure | Dark blue, purple, gold |
-| Education | Bright, diverse illustration | Energetic, inclusive | Primary colors, warm |
-| Sustainability | Nature photography or eco illustration | Hopeful, grounded | Green, earth, sky blue |
+| Industry | Style | Mood | Colors |
+|----------|-------|------|--------|
+| Consumer/Lifestyle | Warm illustration, soft gradients | Friendly, approachable | Warm tones, orange/coral |
+| B2B/Enterprise | Clean photo or minimal | Professional, trustworthy | Navy, blue, gray |
+| Healthcare | Calm, gentle illustration | Caring, reliable | Green, teal, white |
+| Food/Agriculture | Rich photo or earthy illustration | Fresh, natural | Green, earth tones |
+| Fintech | Abstract geometric | Sophisticated, secure | Dark blue, purple, gold |
+| Education | Bright, diverse illustration | Energetic, inclusive | Primary colors |
+| Government/Civic | Clean, authoritative | Trustworthy, efficient | Blue, gray, white |
 
 ---
 
-## Insertion Methods
+## Step 2: Generate Images with Nano Banana Pro
 
-### Method 1: Claude inserts via python-pptx (preferred)
+Run this directly in Claude Code. No external tool switching.
 
-After Scott saves images to `out/visuals/`, Claude runs:
+```python
+import os
+from google import genai
+from google.genai import types
+from pathlib import Path
+
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+# Create output directory
+Path("out/visuals").mkdir(parents=True, exist_ok=True)
+
+# --- Hero Image (16:9 for slide background) ---
+hero_prompt = """[PASTE CONSTRUCTED HERO PROMPT HERE]"""
+
+response = client.models.generate_content(
+    model="gemini-3-pro-image-preview",
+    contents=[hero_prompt],
+    config=types.GenerateContentConfig(
+        response_modalities=['TEXT', 'IMAGE'],
+        image_config=types.ImageConfig(
+            aspect_ratio="16:9",
+            image_size="2K"
+        ),
+    ),
+)
+
+for part in response.parts:
+    if part.inline_data:
+        img = part.as_image()
+        img.save("out/visuals/hero.jpg")
+        print("Hero image saved to out/visuals/hero.jpg")
+
+# --- Solution Mockup (9:16 portrait for phone, or 16:9 with phone in scene) ---
+mockup_prompt = """[PASTE CONSTRUCTED MOCKUP PROMPT HERE]"""
+
+response = client.models.generate_content(
+    model="gemini-3-pro-image-preview",
+    contents=[mockup_prompt],
+    config=types.GenerateContentConfig(
+        response_modalities=['TEXT', 'IMAGE'],
+        image_config=types.ImageConfig(
+            aspect_ratio="16:9",
+            image_size="2K"
+        ),
+    ),
+)
+
+for part in response.parts:
+    if part.inline_data:
+        img = part.as_image()
+        img.save("out/visuals/mockup.jpg")
+        print("Mockup image saved to out/visuals/mockup.jpg")
+```
+
+### Iterating (If First Result Isn't Right)
+
+Use multi-turn chat for refinement — faster than re-prompting from scratch:
+
+```python
+chat = client.chats.create(
+    model="gemini-3-pro-image-preview",
+    config=types.GenerateContentConfig(
+        response_modalities=['TEXT', 'IMAGE'],
+        image_config=types.ImageConfig(aspect_ratio="16:9", image_size="2K"),
+    )
+)
+
+# First attempt
+response = chat.send_message(hero_prompt)
+# Save and show to Scott...
+
+# Refine
+response = chat.send_message("Make the colors warmer and add more depth to the background")
+# Save refined version...
+```
+
+**Limit iterations to 2-3.** Diminishing returns after that. A good-enough image now beats a perfect image in 20 minutes.
+
+---
+
+## Step 3: Insert into Deck
+
+After images are saved to `out/visuals/`:
 
 ```python
 from pptx import Presentation
@@ -105,9 +162,9 @@ slide.shapes.add_picture(
 # Move image behind text
 shape = slide.shapes[-1]
 slide.shapes._spTree.remove(shape._element)
-slide.shapes._spTree.insert(2, shape._element)  # Behind text elements
+slide.shapes._spTree.insert(2, shape._element)
 
-# Solution slide — centered product mockup
+# Solution slide — centered mockup
 slide = prs.slides[2]
 img_width = Inches(3.5)
 img_height = Inches(6)
@@ -118,50 +175,57 @@ slide.shapes.add_picture("out/visuals/mockup.jpg", left, top, img_width, img_hei
 prs.save("out/deck.pptx")
 ```
 
-### Method 2: Manual in PowerPoint
-
-Scott drags images into slides and positions them manually. Faster for one-off adjustments.
-
-### Method 3: Claude in PowerPoint
-
-Include in the polish prompt: "Insert the hero image on slide 1 as a background" — but this requires the image to already be in the deck or accessible.
+Or Scott drags them in manually in PowerPoint — sometimes faster for positioning.
 
 ---
 
-## File Naming Convention
+## File Naming
 
 ```
 out/visuals/
-├── hero.jpg          # Title slide background/hero
+├── hero.jpg          # Title slide background
 ├── mockup.jpg        # App/product mockup
-└── [other].jpg       # Any additional visuals
+└── [other].jpg       # Additional visuals if needed
 ```
 
-Always JPEG. Keep filenames simple and descriptive.
+Always `.jpg` — Gemini returns JPEG format. Using `.png` extension causes media type mismatches.
 
 ---
 
 ## Quality Checklist
 
-- [ ] Images match the deck's color palette (or at least don't clash)
-- [ ] No text baked into the images (text goes on top via PowerPoint)
-- [ ] Resolution is high enough for presentation (at least 1920x1080 for hero)
+- [ ] Images match the deck's color palette (check against theme.json)
+- [ ] No text baked into images (text goes on top via PowerPoint)
+- [ ] Resolution is sufficient (2K for hero at minimum)
 - [ ] Hero image has clear space for text overlay
-- [ ] Mockup looks plausible (not uncanny valley UI)
-- [ ] Total visual count: 1-2, not more
+- [ ] Mockup UI looks plausible
+- [ ] Total count: 1-2 images, not more
+- [ ] Files saved as `.jpg` (not `.png`)
+
+---
+
+## Fallback: Gemini API Unavailable
+
+If `GEMINI_API_KEY` isn't set or the API is down:
+
+1. **ChatGPT image gen** — paste the same prompts into ChatGPT (DALL-E)
+2. **Midjourney** — if Scott has access, paste prompts with `/imagine`
+3. **Skip visuals entirely** — a clean deck with no images beats a deck with a bad image. The slide copy and data are what judges score.
 
 ---
 
 ## Competition Day Flow
 
 ```
-Claude: "Here are your image prompts. Generate these and save as JPEGs to out/visuals/"
+Claude: Reads synthesis.md + theme.json → constructs image prompts
   ↓
-Scott: Generates images in Gemini/ChatGPT (2-3 min)
+Claude: Runs Nano Banana Pro → generates images directly
   ↓
-Scott: Saves to out/visuals/hero.jpg and out/visuals/mockup.jpg
+Scott: Reviews images, requests 0-2 iterations
   ↓
 Claude: Inserts into deck via python-pptx
   ↓
-Continue to review & polish (prompt 08)
+Continue to one-pager / dashboard / meta-deliverables
 ```
+
+No app switching. No copy-pasting prompts. Everything stays in Claude Code.
