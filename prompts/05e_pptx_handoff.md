@@ -50,8 +50,11 @@ Generate a single code block labelled `PASTE INTO CLAUDE IN POWERPOINT → INSTR
 - Domain framing (one sentence)
 - Brand color palette with hex codes
 - Global rules that apply to every slide (font minimums, no bullets, one idea per slide, source citations required, sans-serif only, contrast bar, consistent shape styling)
+- **Slide canvas assumption:** standard widescreen 13.333" × 7.5". 0.5" outer margin on all sides. Content bounds are 12.33" × 6.5".
+- **Container overflow rule:** if content doesn't fit its assigned container, reduce type size in 2pt increments until it does. Never allow text to exit a container's bounds. Never let two containers overlap.
+- **Shrink content before shrinking containers:** if a card's body is tight, drop secondary lines before making the card narrower.
 
-Keep this under 20 lines. It's the "standing orders" — not per-slide content.
+Keep this under 25 lines. It's the "standing orders" — not per-slide content.
 
 ### Step 4: Emit the Main prompt — per-slide directives
 
@@ -66,19 +69,19 @@ Generate a single code block labelled `PASTE INTO CLAUDE IN POWERPOINT → MAIN 
 
 | Pattern | Directive template |
 |---|---|
-| `title_slide` | Product name at 60-72pt primary, tagline 24-28pt secondary, clean background, leave hero image space |
-| `statement` | Headline at top (36pt primary); single large stat or passage centered, 100-200pt for the hero number; source citation below at 14pt |
-| `metric_callouts_3` | Three equal cards across the slide; each card: big number (100-120pt), label (24pt), citation (14pt gray); cards with border, shadow, corner radius |
-| `icon_grid_2x3` | Six cells, 2 rows × 3 columns, equal size; each cell: icon (48pt) / bold title (24pt) / one-phrase detail (18pt) |
-| `numbered_flow_5` | Five numbered circles connected by arrows; each step: circle (60pt accent fill, white number), title (22pt), one-phrase detail (16pt) |
-| `donut_chart` | N-segment donut in brand colors; center shows total + label; single caption line below donut at 18pt |
-| `timeline_3phase` | Three equal-width phase blocks left-to-right; header + dollar amount per block; 2-3 milestone lines below each |
+| `title_slide` | Product name at 60-72pt primary, tagline 24-28pt secondary, clean background, leave hero image space. Product name centered horizontally at y=2.5"; tagline centered at y=4.0". |
+| `statement` | Headline at top (36pt primary, y=0.5"); single large stat or passage centered, 100-200pt for the hero number (y=2.5"); source citation below at 14pt (y=6.5"). |
+| `metric_callouts_3` | Three equal cards across the slide. **Geometry:** each card 3.8" wide × 4.0" tall, 0.3" gutter between cards, top edge at y=2.2", bottom at y=6.2", first card left edge at x=0.5". Each card: big number (100-120pt), label (24pt), citation (14pt gray); 8px corner radius, thin border, subtle shadow. |
+| `icon_grid_2x3` | Six cells, 2 rows × 3 columns, equal size. **Geometry:** each cell 4.0" wide × 2.2" tall, 0.3" gutters, grid starts at x=0.5" y=2.0" and ends at x=12.8" y=6.9". Each cell: icon (48pt) / bold title (22pt) / one-phrase detail (16pt). Cells stack vertically inside the cell. |
+| `numbered_flow_5` | Five numbered circles connected by arrows horizontally. **Geometry:** circles evenly spaced across slide, circle centers at x=1.5", 3.75", 6.0", 8.25", 10.5"; circle y-center at 3.5". Circle diameter 1.0" (accent fill, white number inside). Title (20pt) and one-phrase detail (14pt) below each circle, stacked, starting at y=4.2". |
+| `donut_chart` | N-segment donut in left half + legend in right half. **Geometry:** donut 5.0" square centered at x=3.25" y=4.0"; legend starts at x=7.0" y=2.2", 5.5" wide, one line per segment at 18pt with color swatch. Center of donut shows total (40pt) + label (16pt). Single caption line at y=6.8" at 16pt muted. |
+| `timeline_3phase` | Three equal-width phase blocks left-to-right. **Geometry:** each block 4.0" wide × 4.5" tall, 0.3" gutter, top edge at y=2.0", first block left edge at x=0.5". Header bar (36pt white text, colored fill, full block width × 0.8" tall) at top of each block; milestones stack below at 18pt. |
 
 If slide_copy.yaml specifies a pattern not in this table, invent a reasonable directive set using the brand palette and the global rules. Flag any invented patterns to Scott after generation.
 
 **Density rule:** first 2-3 slides get full detail (teach Claude in PowerPoint the style). Later slides can be terser — reference "same card pattern as Slide N" when reusing `metric_callouts_3`.
 
-**Close the Main prompt with a FINAL PASS block** — instruct Claude in PowerPoint to walk the deck, verify font minimums, check slide numbers bottom-right (skip title), verify color consistency, flag any slide that fails the squint test.
+**Close the Main prompt with a FINAL PASS block** — instruct Claude in PowerPoint to walk the deck, verify font minimums, check slide numbers bottom-right (skip title), verify color consistency, **check every multi-container slide (metric_callouts_3, icon_grid_2x3, donut_chart, timeline_3phase) for overlap or text overflow**, and flag any slide that fails the squint test. Overflow/overlap on multi-container slides was the #1 failure mode in dry runs — make this check explicit, not optional.
 
 ### Step 5: Chunking guidance
 
