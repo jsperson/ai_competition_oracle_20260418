@@ -54,15 +54,16 @@ export OUT="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/scott/Pr
 7. `prompts/04_pnl.md` — validate financial projections (investor/startup framing)
 8. `prompts/04b_budget.md` — budget allocation (government/grant/fixed-fund framing)
 9. `prompts/04c_roi.md` — ROI & contract renewal strategy
-10. `prompts/05_slides.md` — generate slide copy
+10. `prompts/05_slides.md` — generate slide copy (YAML)
 11. `prompts/05b_visuals.md` — generate hero image prompts for external generation
 12. `prompts/05c_video.md` — animate hero image via Runway (image-to-video)
-13. `prompts/06_onepager.md` — generate one-pager / exec summary copy
-14. `prompts/07_workflow.md` — generate Mermaid process/workflow diagram
-15. `prompts/07b_timeline.md` — generate execution timeline / phased plan (Gantt)
-16. `prompts/09_curveball.md` — mid-competition curveball adaptation
-17. `prompts/05d_dashboard.md` — interactive HTML dashboard (Claude Code builds directly)
-18. `prompts/10_meta_deliverables.md` — meta-prompt: recommends + generates paste-ready prompts for Claude in Excel/PowerPoint
+13. `prompts/05e_pptx_handoff.md` — generate paste-ready Claude-in-PowerPoint build prompt from slide_copy.yaml + theme.json (after `fill_presentation.py` produces skeleton deck)
+14. `prompts/06_onepager.md` — generate one-pager / exec summary copy
+15. `prompts/07_workflow.md` — generate Mermaid process/workflow diagram
+16. `prompts/07b_timeline.md` — generate execution timeline / phased plan (Gantt)
+17. `prompts/09_curveball.md` — mid-competition curveball adaptation
+18. `prompts/05d_dashboard.md` — interactive HTML dashboard (Claude Code builds directly)
+19. `prompts/10_meta_deliverables.md` — meta-prompt: recommends + generates paste-ready prompts for Claude in Excel/PowerPoint
 
 **Team coordination:**
 - `team/theme.json` — Kelly/DJ will update this with brand colors when ready
