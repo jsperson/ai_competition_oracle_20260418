@@ -51,7 +51,11 @@ Produce a **single HTML file** with everything inline. Follow this architecture 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>[Product Name] — Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+  /* Inline Chart.js source — paste the full contents of
+     scripts/chart.min.js here so the dashboard ships as a single
+     self-contained file. Judges open the HTML; it works offline. */
+</script>
 <style>
   /* All CSS inline — see design system below */
 </style>
@@ -188,7 +192,8 @@ open out/dashboard.html  # macOS — opens in default browser
 
 ### Quality Checklist
 
-- [ ] Single file — no external dependencies except Chart.js CDN
+- [ ] Single file — Chart.js source inlined, zero external dependencies
+- [ ] `scripts/chart.min.js` contents pasted verbatim into the inline `<script>` block
 - [ ] Opens in browser with no errors (check console)
 - [ ] All numbers match synthesis.md exactly
 - [ ] Product name and tagline are correct
@@ -199,19 +204,19 @@ open out/dashboard.html  # macOS — opens in default browser
 - [ ] Source citations present in footer
 - [ ] No placeholder text remaining
 
-### Fallback: CDN Unavailable
+### Chart.js Source
 
-If Groover Labs WiFi is flaky and Chart.js CDN fails:
+Chart.js 4.4.7 is pre-downloaded to `scripts/chart.min.js` (committed to the
+repo). Inline its full contents into the dashboard's `<script>` block so the
+generated HTML ships as one self-contained file — no CDN, no relative paths,
+works when judges double-click it anywhere.
 
-**Option A:** Inline Chart.js source. Download beforehand:
-```bash
-curl -o scripts/chart.min.js https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
-```
-Then reference it locally in the HTML: `<script src="../scripts/chart.min.js"></script>`
-
-**Option B:** Skip charts entirely. The dashboard becomes a styled data report — summary cards + data table + formatted sections. Still valuable as a leave-behind, just not interactive.
+If for some reason `scripts/chart.min.js` is missing or the inline approach
+fails, **fallback:** skip charts entirely and produce a styled data report
+(summary cards + data table + formatted sections). Still a credible
+leave-behind, just not interactive.
 
 ### Reference
 
-This dashboard pattern is proven — Scott's utility bill analyzer used the same architecture (single HTML file, Chart.js CDN, Apple aesthetic, inline data, state-driven rendering). That file lives at:
+This dashboard pattern is proven — Scott's utility bill analyzer used the same architecture (single HTML file, Apple aesthetic, inline data, state-driven rendering). Chart.js is now inlined instead of CDN-loaded so the file ships standalone. That file lives at:
 `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/scott/Archive/Education/Newman/March 5 2026 Meetup Talk "Be your own data engineer"/2 - bill_analysis/index_all.html`

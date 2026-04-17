@@ -220,7 +220,7 @@ Red = stop what you're doing. Yellow = next time you surface. Green = don't both
 - [ ] **Claude in PowerPoint add-in:** open PowerPoint → test add-in → record status (available / unavailable)
 - [ ] **Claude in Excel add-in:** open Excel → test add-in → record status (available / unavailable)
 - [ ] Mermaid works: `npx -p @mermaid-js/mermaid-cli mmdc --version`
-- [ ] Chart.js CDN accessible: open `https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js` in browser
+- [ ] `scripts/chart.min.js` present in repo (Chart.js is inlined into the dashboard — no CDN dependency)
 - [ ] `GEMINI_API_KEY` environment variable set and working: `python3 -c "import os; print(os.environ['GEMINI_API_KEY'][:10])"`
 - [ ] `team/theme.json` has placeholder values (will be updated by team)
 - [ ] Headphones, water, notebook for scratch notes
@@ -255,8 +255,8 @@ Red = stop what you're doing. Yellow = next time you surface. Green = don't both
 → It generates Claude Code fallback instructions (openpyxl for Excel, manual checklist for PowerPoint)
 → Same artifacts, slightly more manual effort
 
-**Chart.js CDN unavailable (no internet / flaky WiFi):**
-→ Pre-download: `curl -o scripts/chart.min.js https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js`
+**Chart.js missing from repo (scripts/chart.min.js deleted):**
+→ Re-download: `curl -o scripts/chart.min.js https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js`
 → Or skip charts — dashboard becomes a styled data report with tables and cards (still valuable)
 
 **Time crunch — can't finish everything:**
