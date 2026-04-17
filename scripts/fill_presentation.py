@@ -124,11 +124,16 @@ def fill_presentation(template_path, content_path, output_path):
     # Load template
     prs = Presentation(template_path)
 
-    # Delete all existing slides (keep layouts)
+    # Delete all existing slides (keep layouts). The r:id attribute lives
+    # in the relationships namespace — a plain .get("r:id") doesn't resolve
+    # the prefix, so use the fully-qualified name.
+    from pptx.oxml.ns import qn
     while len(prs.slides) > 0:
-        rId = prs.slides._sldIdLst[0].get("r:id")
-        prs.part.drop_rel(rId)
-        prs.slides._sldIdLst.remove(prs.slides._sldIdLst[0])
+        sldId = prs.slides._sldIdLst[0]
+        rId = sldId.get(qn("r:id"))
+        if rId:
+            prs.part.drop_rel(rId)
+        prs.slides._sldIdLst.remove(sldId)
 
     print(f"  Template: {Path(template_path).name}")
     print(f"  Cleared existing slides, {len(prs.slide_layouts)} layouts available")
