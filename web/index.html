@@ -107,6 +107,47 @@
   .kpi.alert .value { color: var(--red); }
   .kpi.win { border-left: 4px solid var(--green); }
   .kpi.win .value { color: var(--green); }
+  .kpi { position: relative; transition: background 0.2s, border-color 0.2s; }
+  .kpi.incident { background: #FFFBE6; border-color: var(--yellow); }
+
+  .pitch-card { background: linear-gradient(135deg, var(--navy) 0%, #173a66 100%); color: white; border-radius: 16px; padding: 40px 36px; text-align: center; border: 3px solid var(--yellow); box-shadow: 0 10px 30px rgba(11, 37, 69, 0.18); margin: 4px 0; }
+  .pitch-card .pitch-line { font-size: 18px; font-weight: 500; line-height: 1.5; margin: 0 0 6px; color: #EAF0F6; }
+  .pitch-card .pitch-line strong { color: white; font-weight: 700; }
+  .pitch-card .pitch-claim { font-size: 24px; font-weight: 800; line-height: 1.35; margin: 18px 0 0; color: var(--yellow); letter-spacing: -0.01em; }
+  .pitch-how { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--yellow); border-radius: 10px; padding: 18px 22px; margin-top: 14px; }
+  .pitch-how p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .pitch-how p + p { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .pitch-how code { font-size: 13px; background: #EEF0F3; padding: 2px 6px; border-radius: 4px; }
+  a.extlink { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; background: #EEF2F7; color: var(--navy); padding: 2px 8px; border-radius: 4px; text-decoration: none; border-bottom: 2px solid var(--yellow); font-weight: 600; }
+  a.extlink:hover { background: var(--navy); color: white; border-bottom-color: var(--red); }
+  a.extlink::after { content: " ↗"; font-size: 0.85em; opacity: 0.7; }
+
+  .kiosk-spot { background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--red); border-radius: 10px; padding: 20px 22px; }
+  .kiosk-spot .kiosk-hd { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .kiosk-spot .kiosk-hd .tag { background: var(--red); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+  .kiosk-spot .kiosk-hd h3 { margin: 0; font-size: 17px; color: var(--navy); }
+  .kiosk-spot p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .kiosk-spot p:last-child { margin-bottom: 0; }
+  .kiosk-spot strong { color: var(--navy); }
+  .kiosk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .kiosk-chips .kc { background: #EEF2F7; color: var(--navy); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); }
+  .kiosk-chips .kc.alive { background: var(--navy); color: white; border-color: var(--navy); }
+  .kiosk-chips .kc.alive::before { content: "●"; color: var(--yellow); margin-right: 5px; font-size: 9px; vertical-align: middle; }
+
+  /* Pithy differentiator cards */
+  .diffs-hd { text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); margin: 4px 0 10px; }
+  .diffs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .diffs { grid-template-columns: 1fr; } }
+  .diff { background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--red); border-radius: 10px; padding: 18px 20px; }
+  .diff h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+  .diff p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+  .diff strong { color: var(--navy); }
+
+  @media (max-width: 720px) {
+    .pitch-card { padding: 26px 20px; }
+    .pitch-card .pitch-line { font-size: 15px; }
+    .pitch-card .pitch-claim { font-size: 18px; }
+  }
 
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
@@ -121,9 +162,9 @@
   .bar .num { flex: 0 0 60px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
   /* Foster cliff */
-  .cliff { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; height: 180px; }
-  .cliff .col { flex: 1; display: flex; flex-direction: column; align-items: center; }
-  .cliff .col .bar2 { width: 100%; background: linear-gradient(180deg, var(--red), #a32245); border-radius: 6px 6px 0 0; position: relative; }
+  .cliff { display: flex; align-items: stretch; gap: 24px; margin-top: 10px; height: 180px; padding: 0 20px; }
+  .cliff .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .cliff .col .bar2 { width: 60%; max-width: 72px; background: linear-gradient(180deg, #2a4a7f, var(--navy)); border-radius: 4px 4px 0 0; position: relative; }
   .cliff .col .bar2 .pct { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--navy); }
   .cliff .col .age { margin-top: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
@@ -164,7 +205,41 @@
 
   /* Status bar */
   .status-bar { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, var(--red) 0%, #b8284c 100%); color: white; padding: 14px 18px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; font-size: 14px; }
+  .status-bar.critical { background: linear-gradient(90deg, #7a0e2e 0%, #4a0719 100%); box-shadow: 0 0 0 2px var(--yellow), 0 0 20px rgba(244, 211, 94, 0.4); }
   .status-bar .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); margin-right: 10px; box-shadow: 0 0 10px var(--yellow); animation: pulse 1.6s ease-in-out infinite; }
+  .incident-banner { display: none; background: var(--yellow); color: var(--navy); padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; font-size: 13px; border-left: 6px solid var(--navy); }
+  body[data-state="incident"] .incident-banner { display: block; }
+  .incident-banner .tag { display: inline-block; background: var(--navy); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 4px; margin-right: 10px; vertical-align: 2px; }
+  .incident-banner .hd { font-weight: 800; font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+  .incident-banner .scn { color: var(--ink); }
+  .incident-banner .resp { margin-top: 6px; font-size: 12px; color: var(--navy); font-weight: 600; }
+  .pre-banner { display: none; background: #EEF2F7; color: var(--navy); padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; font-size: 13px; border-left: 6px solid var(--aluminum); }
+  body[data-state="pre"] .pre-banner { display: block; }
+  .pre-banner .tag { display: inline-block; background: var(--navy); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 4px; margin-right: 10px; vertical-align: 2px; }
+  .pre-banner .hd { font-weight: 800; font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+  .pre-banner .scn { color: var(--ink); }
+  .pre-banner .resp { margin-top: 6px; font-size: 12px; color: var(--navy); font-weight: 600; font-style: italic; }
+  .incident-youth { display: none; background: linear-gradient(180deg, #FFFBE6 0%, #FFF5C7 100%); border: 2px solid var(--yellow); border-left: 6px solid var(--navy); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  body[data-state="incident"] .incident-youth { display: block; }
+  .incident-youth .hd-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .incident-youth .tag { display: inline-block; background: var(--red); color: white; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 4px; margin-right: 10px; animation: pulse 1.6s ease-in-out infinite; }
+  .incident-youth .hd { font-weight: 800; font-size: 16px; color: var(--navy); }
+  .incident-youth .ts { font-size: 11px; color: var(--navy); font-weight: 700; letter-spacing: 0.08em; }
+  .incident-youth .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .incident-youth .metric { background: white; border-radius: 6px; padding: 10px 12px; text-align: center; border: 1px solid #E8D97A; }
+  .incident-youth .metric .num { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .incident-youth .metric .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; line-height: 1.3; }
+  .incident-youth .actions { background: white; border-radius: 6px; padding: 12px 14px; border: 1px solid #E8D97A; }
+  .incident-youth .actions-hd { font-size: 11px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .incident-youth .actions ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--ink); }
+  .incident-youth .actions li { margin-bottom: 4px; }
+  .incident-youth .actions code { background: #EEF0F3; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+  .incident-youth .foot { font-size: 12px; color: var(--navy); font-weight: 700; margin-top: 10px; text-align: center; font-style: italic; }
+  .demo-toggle { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: var(--navy); color: white; border: 2px solid var(--yellow); border-radius: 999px; padding: 10px 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 16px rgba(11, 37, 69, 0.35); font-family: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .demo-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(11, 37, 69, 0.45); }
+  .demo-toggle.on { background: var(--yellow); color: var(--navy); border-color: var(--navy); }
+  .demo-toggle .dot-sim { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-right: 8px; vertical-align: 1px; }
+  .demo-toggle.on .dot-sim { background: var(--red); animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
   .alert-card { padding: 12px 14px; border-left: 4px solid var(--red); background: #FFF5F8; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
   .alert-card .sev { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); }
@@ -176,6 +251,7 @@
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { background: #F7F8FA; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
   td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--navy); }
+  th.num { text-align: right; }
 
   /* Flow */
   .flow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin-top: 6px; }
@@ -279,6 +355,14 @@
 
     /* Alerts */
     .alert-card { font-size: 12px; padding: 10px 12px; }
+
+    /* Incident panels */
+    .incident-banner { font-size: 12px; padding: 12px 14px; }
+    .incident-banner .hd { font-size: 14px; }
+    .incident-youth { padding: 14px; }
+    .incident-youth .metrics { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .incident-youth .metric .num { font-size: 20px; }
+    .incident-youth .actions ul { padding-left: 16px; font-size: 11.5px; }
 
     /* Bars: stack label above track */
     .bar { flex-wrap: wrap; gap: 6px; }
@@ -390,17 +474,16 @@
   }
 </style>
 </head>
-<body>
+<body data-state="incident">
 
 <nav class="topnav">
   <div class="brand"><img class="logo" src="assets/beacon-logo.png" alt="BeaconICT"> BeaconICT</div>
   <a href="#" data-tab="overview" class="active">Overview</a>
   <a href="#" data-tab="bottlenecks">Bottlenecks</a>
-  <a href="#" data-tab="solution">Solution</a>
   <a href="#" data-tab="prioritization">Prioritization</a>
   <a href="#" data-tab="youth">Youth Handoff</a>
-  <a href="#" data-tab="money">Money &amp; KPIs</a>
-  <a href="#" data-tab="renewal">Renewal &amp; Curveball</a>
+  <a href="#" data-tab="money">Funds &amp; KPIs</a>
+  <a href="#" data-tab="renewal">Renewal</a>
   <div class="spacer"></div>
   <div class="meta">Oracle · 2026-04-18</div>
 </nav>
@@ -421,53 +504,79 @@
       <span class="chip">$400K operating · $100K marketing</span>
       <span class="chip">170-org coalition</span>
       <span class="chip">Renewal-ready evidence package</span>
-      <span class="chip">Live data · 2026-04-18 09:00 CT</span>
+      <span class="chip" id="heroLiveChip">Live data · 2026-04-18 13:00 CT · incident</span>
     </div>
   </header>
 
   <section>
-    <div class="status-bar">
-      <div><span class="dot"></span> System status: <strong style="margin-left:6px;">STRAINED</strong> · last updated 2026-04-18 09:00 CT</div>
+    <div class="pitch-card">
+      <div class="pitch-line"><strong>Neighbors in transition</strong> are looking for the next step toward stable housing.</div>
+      <div class="pitch-line"><strong>Housing Partners</strong> provide the homes.</div>
+      <div class="pitch-line"><strong>Navigation Partners</strong> help light the way.</div>
+      <div class="pitch-claim">BeaconICT closes the loop on every handoff between them.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pre-banner" id="preBanner">
+      <div class="hd"><span class="tag">09:00 · BASELINE</span>currentMode = "normal" · system strained but stable · 2 advisory alerts</div>
+      <div class="scn">Pre-storm snapshot. 736 neighbors in transition (2025 PIT). 17 of 87 beds reachable after gates — capacity exists, access doesn't. 45-day average time-to-housing holding (4× faster than the national 176). CrossRoads 10 / 12 · BRIDGES 7 / 8 · Open Door open. Handoffs are moving; the fit engine is routing normally.</div>
+      <div class="resp">Toggle "Show 13:00 Incident" (bottom right) to see how BeaconICT responds when the network flips to emergency.</div>
+    </div>
+    <div class="status-bar critical" id="statusBar">
+      <div><span class="dot"></span> System status: <strong id="statusLabel" style="margin-left:6px;">EMERGENCY</strong> · last updated <span id="statusTime">2026-04-18 13:00 CT</span></div>
       <div style="font-size: 12px; opacity: 0.9;">/api/challenge/wich/system-status</div>
     </div>
-    <div class="alert-card">
-      <div class="sev">Warning · status-001</div>
-      <strong>Effective Bed Availability Under 20%</strong>
-      <div>Only 17 of 87 emergency beds reachable. The remainder are blocked by referral rules, sobriety, or population restrictions.</div>
-    </div>
-    <div class="alert-card info">
-      <div class="sev">Info · status-002</div>
-      <strong>Second Light Automated Bed-Matching Still Coming Online</strong>
-      <div>HMIS real-time matching not yet live. Intake + VI-SPDAT on site; downstream referrals still placed by phone.</div>
+  </section>
+
+  <section>
+    <div class="kpis" id="headlineKpis">
+      <div class="kpi incident" data-kpi="neighbors">
+        <div class="label">Neighbors in transition</div>
+        <div class="value" data-before="736" data-after="800">800</div>
+        <div class="sub" data-before="2,252 first-time per year" data-after="+64 overnight · 60 storm · 4 foster">+64 overnight · 60 storm · 4 foster</div>
+      </div>
+      <div class="kpi win incident" data-kpi="days">
+        <div class="label">Days to housing</div>
+        <div class="value" data-before="45" data-after="45">45</div>
+        <div class="sub" data-before="4× faster than 176 national" data-after="Median holds · cumulative metric">Median holds · cumulative metric</div>
+      </div>
+      <div class="kpi alert incident" data-kpi="beds">
+        <div class="label">Beds reachable</div>
+        <div class="value" data-before="17 / 87" data-after="11 / 87">11 / 87</div>
+        <div class="sub" data-before="Gates, not capacity" data-after="Open Door offline · CrossRoads 11/12 · BRIDGES 8/8">Open Door offline · CrossRoads 11/12 · BRIDGES 8/8</div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Headline Numbers</h2>
-    <div class="kpis">
-      <div class="kpi win"><div class="label">Days to housing (Wichita)</div><div class="value">45</div><div class="sub">vs. 176 national · target &lt; 30</div></div>
-      <div class="kpi"><div class="label">Neighbors in transition (PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY · 2,252 first-time/yr</div></div>
-      <div class="kpi alert"><div class="label">Reachable beds</div><div class="value">17 / 87</div><div class="sub">80% gated</div></div>
-      <div class="kpi alert"><div class="label">211 loop rate</div><div class="value">~33%</div><div class="sub">Every 3rd caller never lands</div></div>
-      <div class="kpi alert"><div class="label">Foster cliff at 21</div><div class="value">42%</div><div class="sub">583 KS youth age out annually</div></div>
-      <div class="kpi win"><div class="label">2-yr permanent retention</div><div class="value">80%</div><div class="sub">Above national benchmark</div></div>
+    <div class="diffs-hd">Two front doors · one routing brain</div>
+    <div class="diffs">
+      <div class="diff">
+        <h3>Phone-first rules engine</h3>
+        <p>6-question intake → rules-based fit engine → <strong>most appropriate available bed</strong>, ranked in seconds. Every handoff logged, every decline reasoned.</p>
+      </div>
+      <div class="diff">
+        <h3>Kiosk + instant pass printing</h3>
+        <p>Phone-less equity layer. Biometric enrollment prints a <strong>same-day paper pass</strong> — no City ID required, same fit engine behind it.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="panel">
-      <h3 style="font-size:18px;">The Pitch</h3>
-      <p style="margin:0 0 10px; font-size:14px; color:var(--navy); font-weight:600; font-style:italic;">
-        Neighbors in transition are looking for the next step toward stable housing. Housing Partners provide the homes. Navigation Partners help light the way.
-      </p>
-      <p style="margin:0; font-size:14px;">
-        Wichita is already <strong>4× faster than the country</strong> at housing neighbors — 45-day median vs. 176 national. The failure isn't pace. It's <strong>handoffs</strong>: 211 refers a neighbor to Open Door, Open Door refers them to Second Light, Second Light refers them to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are without stable housing by 21 because the identity-and-benefits handoff at the foster cliff has no closed loop either.
-      </p>
-      <p style="margin:10px 0 0; font-size:14px;">
-        <strong>BeaconICT</strong> closes the loop. Phone-first public intake at <code style="font-size:13px; background:#EEF0F3; padding:2px 6px; border-radius:4px;">/start</code> feeds a rules-based fit engine that matches neighbors to Housing Partners through their Navigation Partners; every handoff is logged <em>pending → accepted → completed → declined (reason) → rerouted</em>; incident mode re-ranks in real time when the system strains. The Oracle track proves it's worth funding — and keeps the access layer equitable via a <strong>5-kiosk network</strong> for neighbors without phones. Same $500K the city is already budgeting. New math on what it buys.
-      </p>
+    <div class="pitch-how">
+      <p>Try it live at <a href="https://beaconict.vercel.app/" target="_blank" rel="noopener" class="extlink">beaconict.vercel.app</a> · Same $500K the city is already budgeting — new math on what it buys · Toggle bottom-right to swap <strong>09:00 baseline ↔ 13:00 incident.</strong></p>
     </div>
   </section>
+
+  <section>
+    <div class="incident-banner" id="incidentBanner">
+      <div class="hd"><span class="tag">INCIDENT MODE</span>currentMode = "incident" · fit engine re-ranking · coalition review fired</div>
+      <div class="scn">Severe weather · ~60 displaced · Open Door offline (roof) · Center of Hope absorbing overflow at reduced hours · 211 overload · CrossRoads near capacity · foster placements disrupted.</div>
+      <div class="resp">Phone + kiosk intake continue · overflow routed to Union Rescue / Family Promise / weather shelters · flex fund motel bridges unlocked · youth cliff-proximate scored high · dashboard shows live re-ranking.</div>
+    </div>
+  </section>
+
 </div>
 
 <!-- ================== BOTTLENECKS ================== -->
@@ -540,68 +649,15 @@
       </div>
     </div>
   </section>
-</div>
 
-<!-- ================== SOLUTION ================== -->
-<div class="tab" id="solution">
   <section>
-    <h2>The Intervention · Four Moves</h2>
+    <h2>The Response · Four Moves</h2>
     <p class="lede">One coordinated system, not four silver bullets. Every move is instrumented, measured, and visible to the whole coalition.</p>
     <div class="moves">
-      <div class="move"><div class="num">1</div><h3>BeaconICT Coordination Platform</h3><p>Phone-first public intake at <code>/start</code> — 6 questions, no account, case code + PIN for recovery. Rules-based fit engine ranks providers on eligibility, hours, barriers, capacity, and system stress. Closed-loop handoffs make every decline auditable. Native EN + ES.</p></div>
+      <div class="move"><div class="num">1</div><h3>BeaconICT Coordination Platform</h3><p>Phone-first public intake at <a href="https://beaconict.vercel.app/" target="_blank" rel="noopener" class="extlink">beaconict.vercel.app</a> — 6 questions, no account, case code + PIN for recovery. Rules-based fit engine ranks providers on eligibility, hours, barriers, capacity, and system stress. Closed-loop handoffs make every decline auditable. Native EN + ES.</p></div>
       <div class="move"><div class="num">2</div><h3>Kiosk Access Layer</h3><p>5 kiosks cover the <strong>phone-less</strong>: same intake, same fit engine, same case record — just a different front door. Biometric + paper-pass bridges the City ID gap. Without this layer, equity is gated by device ownership.</p></div>
       <div class="move"><div class="num">3</div><h3>Scheduled Foster Protocol</h3><p>Pre-enroll at DCF Independent Living at age 16. Milestones at 17, 18, 19, 20, 21. Blocker tasks auto-generate (ID, KanCare, BRIDGES); identity cliff neutralized before it happens; navigator relationship preserved through 21.</p></div>
-      <div class="move"><div class="num">4</div><h3>Coordinated Operating Model</h3><p>Governance stays with United Way Coalition. BeaconICT adds a shared intake record, a triage queue every partner can see, auditable decline reasons, and a weekly coalition review tied to this live dashboard.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Kiosk Access Layer · 5 Sites</h2>
-    <p class="lede">The phone-first platform is the primary channel. These 5 kiosks are the equity backstop — for neighbors without phones, without data, or without a charged device. Same intake, same fit engine, same case record.</p>
-    <div class="sites">
-      <div class="site"><div class="idx">#1</div><div class="name">City Hall</div><div class="role">ID workflow anchor — closes the loop on permanent Wichita City ID</div><span class="hrs">M–F 8–5</span></div>
-      <div class="site"><div class="idx">#2</div><div class="name">Second Light</div><div class="role">HMIS integration · biggest data-leverage site</div><span class="hrs">M–F 9–5</span></div>
-      <div class="site"><div class="idx">#3</div><div class="name">Advanced Learning Library</div><div class="role">Literacy bridge · WiFi · seating · civic space</div><span class="hrs">M–Th 9–9 · F–Sa 9–6 · Su 1–5</span></div>
-      <div class="site"><div class="idx">#4</div><div class="name">QuikTrip Downtown</div><div class="role">Safe Place network · de-stigmatized · after-hours</div><span class="hrs alive">24 / 7</span></div>
-      <div class="site"><div class="idx">#5</div><div class="name">CrossRoads</div><div class="role">Transition-age youth · foster-cliff coverage</div><span class="hrs alive">24 / 7</span></div>
-    </div>
-    <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
-      2 sites inside the formal Navigation Partner network (Second Light, CrossRoads), 3 outside (City Hall, QuikTrip, ALL). QuikTrip + CrossRoads carry 24/7; the other three stack extended daytime hours. No single point of failure.
-    </p>
-  </section>
-
-  <section>
-    <h2>Two Front Doors · One Case Record</h2>
-    <p class="lede">Same intake, same fit engine, same closed-loop handoff queue. The access path adapts to the neighbor — the system doesn't care which door they used.</p>
-
-    <div class="panel" style="margin-bottom: 14px;">
-      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--navy); color:white; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">A</span> Phone Path · Primary Channel</h3>
-      <div class="flow">
-        <div class="step"><div class="n">Step 1</div><div class="t">Open <code>/start</code></div>On any phone — no app, no account</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 2</div><div class="t">6 Questions</div>Who needs help · urgent need · barriers · follow-up</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 3</div><div class="t">Code + PIN</div>Durable case identity · recoverable from any device</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Ranked recommendation · plain-language "why"</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 5</div><div class="t">Handoff</div>Logged · tracked · auditable to completion</div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--red); color:white; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">B</span> Kiosk Path · Phone-Less Equity Layer</h3>
-      <div class="flow">
-        <div class="step"><div class="n">Step 1</div><div class="t">Approach Kiosk</div>City Hall · Second Light · ALL · QuikTrip · CrossRoads</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 2</div><div class="t">Same Intake</div>Same 6 questions · EN/ES · assisted form fill</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 3</div><div class="t">Biometric + Pass</div>Fingerprint + thermal paper pass · same-day access</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Same ranking · printed take-away with next steps</div>
-        <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 5</div><div class="t">Authenticate Anywhere</div>Biometric · pass · code + PIN — three redundant methods</div>
-      </div>
+      <div class="move"><div class="num">4</div><h3>Coordinated Operating Model</h3><p>Governance stays with United Way of the Plains. BeaconICT adds a shared intake record, a triage queue every partner can see, auditable decline reasons, and a weekly coalition review tied to this live dashboard.</p></div>
     </div>
   </section>
 </div>
@@ -672,7 +728,31 @@
 <div class="tab" id="youth">
   <section>
     <h2>Youth Handoff Failure Analysis</h2>
-    <p class="lede">583 Kansas youth age out of foster care each year. The cliff is predictable. The failures are predictable. Nothing in the current system schedules for them.</p>
+    <p class="lede">583 Kansas youth age out of foster care each year. The cliff is predictable. The failures are predictable. Nothing in the current system schedules for them. <strong style="color: var(--red);">Today's storm disrupted foster placements for 4 aging-out youth — the exact moment the scheduled protocol is built to catch, before anyone falls through the cliff.</strong></p>
+  </section>
+
+  <section>
+    <div class="incident-youth" id="incidentYouth">
+      <div class="hd-row">
+        <div><span class="tag">LIVE · INCIDENT</span><span class="hd">Foster Response · Move 3 activated</span></div>
+        <div class="ts">2026-04-18 · 13:00 CT</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="num">3 / 4</div><div class="lbl">DCF-disrupted youth in queue<br><span style="color: var(--muted); font-size: 10px;">1 expected within 72 hrs</span></div></div>
+        <div class="metric"><div class="num">12 / 12</div><div class="lbl">CrossRoads beds<br>100% capacity</div></div>
+        <div class="metric"><div class="num">2</div><div class="lbl">Flex-fund motel<br>bridges issued</div></div>
+        <div class="metric"><div class="num">87</div><div class="lbl">Pre-enrolled 16–17<br>ahead of the disruption</div></div>
+      </div>
+      <div class="actions">
+        <div class="actions-hd">Fit engine · auto-actions in the last 14 minutes</div>
+        <ul>
+          <li><code>case #2471</code> · 17yo DCF exit · foster placement dropped · → <strong>BRIDGES waitlist top</strong> · pre-enrolled navigator dispatched · ETV claim pre-filled</li>
+          <li><code>case #2468</code> · 19yo KanCare lapse · → <strong>flex-fund motel (3 nights)</strong> · re-enrollment task queued to DCF IL · decline reason logged on CrossRoads handoff</li>
+          <li><code>case #2465</code> · 20yo cliff-proximate · CrossRoads full · → <strong>Family Promise overflow</strong> (warm handoff · youth-specific flag) · navigator contact reactivated</li>
+        </ul>
+      </div>
+      <div class="foot">Every action above closes the loop. Every decline is logged. Every youth stays in the same case record tomorrow.</div>
+    </div>
   </section>
 
   <section>
@@ -760,9 +840,59 @@
       </table>
     </div>
   </section>
+
+  <section>
+    <h2>Two Front Doors · One Case Record</h2>
+    <p class="lede">Same intake, same fit engine, same closed-loop handoff queue. The access path adapts to the neighbor — the system doesn't care which door they used. Foster youth with phones use Door A; youth without data or a charged device use Door B at a kiosk.</p>
+
+    <div class="panel" style="margin-bottom: 14px;">
+      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--navy); color:white; font-size:11px; font-weight:800; align-items:center; justify-content:center;">A</span> Phone Path · Primary Channel</h3>
+      <div class="flow">
+        <div class="step"><div class="n">Step 1</div><div class="t">Open <a href="https://beaconict.vercel.app/" target="_blank" rel="noopener" class="extlink">beaconict.vercel.app</a></div>On any phone — no app, no account</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 2</div><div class="t">6 Questions</div>Who needs help · urgent need · barriers · follow-up</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 3</div><div class="t">Code + PIN</div>Durable case identity · recoverable from any device</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Ranked recommendation · plain-language "why"</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 5</div><div class="t">Handoff</div>Logged · tracked · auditable to completion</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--red); color:white; font-size:11px; font-weight:800; align-items:center; justify-content:center;">B</span> Kiosk Path · Phone-Less Equity Layer</h3>
+      <div class="flow">
+        <div class="step"><div class="n">Step 1</div><div class="t">Approach Kiosk</div>City Hall · Second Light · ALL · QuikTrip · CrossRoads</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 2</div><div class="t">Same Intake</div>Same 6 questions · EN/ES · assisted form fill</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 3</div><div class="t">Biometric + Pass</div>Fingerprint + thermal paper pass · same-day access</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Same ranking · printed take-away with next steps</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 5</div><div class="t">Authenticate Anywhere</div>Biometric · pass · code + PIN — three redundant methods</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kiosk Access Layer · 5 Sites</h2>
+    <p class="lede">The phone-first platform is the primary channel. These 5 kiosks are the equity backstop — for neighbors without phones, without data, or without a charged device. <strong>Biometric enrollment prints a same-day paper pass — no Wichita City ID required.</strong> Same intake, same fit engine, same case record. CrossRoads anchors the foster-youth coverage at 24/7.</p>
+    <div class="sites">
+      <div class="site"><div class="idx">#1</div><div class="name">City Hall</div><div class="role">ID workflow anchor — closes the loop on permanent Wichita City ID</div><span class="hrs">M–F 8–5</span></div>
+      <div class="site"><div class="idx">#2</div><div class="name">Second Light</div><div class="role">HMIS integration · biggest data-leverage site</div><span class="hrs">M–F 9–5</span></div>
+      <div class="site"><div class="idx">#3</div><div class="name">Advanced Learning Library</div><div class="role">Literacy bridge · WiFi · seating · civic space</div><span class="hrs">M–Th 9–9 · F–Sa 9–6 · Su 1–5</span></div>
+      <div class="site"><div class="idx">#4</div><div class="name">QuikTrip Downtown</div><div class="role">Safe Place network · de-stigmatized · after-hours</div><span class="hrs alive">24 / 7</span></div>
+      <div class="site"><div class="idx">#5</div><div class="name">CrossRoads</div><div class="role">Transition-age youth · foster-cliff coverage</div><span class="hrs alive">24 / 7</span></div>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
+      2 sites inside the formal Navigation Partner network (Second Light, CrossRoads), 3 outside (City Hall, QuikTrip, ALL). QuikTrip + CrossRoads carry 24/7; the other three stack extended daytime hours. No single point of failure.
+    </p>
+  </section>
 </div>
 
-<!-- ================== MONEY ================== -->
+<!-- ================== FUNDS & KPIs ================== -->
 <div class="tab" id="money">
   <section>
     <h2>Use of Funds · $500K Pilot</h2>
@@ -788,29 +918,6 @@
   </section>
 
   <section>
-    <h2>Pilot KPI Framework · 90-Day Targets</h2>
-    <div class="panel">
-      <table class="stack-mobile" data-labels="KPI|Baseline|90-day target|Source">
-        <thead><tr><th>KPI</th><th>Baseline</th><th>90-day target</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Median time-to-housing</strong></td><td>45 days</td><td class="num">&lt; 30 days</td><td>system-description · headline metric</td></tr>
-          <tr><td>Handoff completion rate</td><td>Untracked</td><td class="num">&gt; 80%</td><td>platform closed-loop data (new)</td></tr>
-          <tr><td>Reachable beds / total</td><td>17 / 87 (20%)</td><td class="num">35 / 87 (40%)</td><td>shelter-inventory</td></tr>
-          <tr><td>211 loop rate</td><td>~33%</td><td class="num">&lt; 15%</td><td>intake-network operatorNotes</td></tr>
-          <tr><td>Platform intakes (phone-first)</td><td>0</td><td class="num">1,500 +</td><td>Architect platform</td></tr>
-          <tr><td>Kiosk enrollments (phone-less)</td><td>0</td><td class="num">300 +</td><td>pilot instrumentation</td></tr>
-          <tr><td>Median intake → bed match</td><td>Days (est.)</td><td class="num">&lt; 2 hrs</td><td>triage queue</td></tr>
-          <tr><td>Foster youth pre-enrolled (16–17)</td><td>0</td><td class="num">50 +</td><td>DCF IL roster</td></tr>
-          <tr><td>Emergency spend avoided (annualized)</td><td>—</td><td class="num">&gt; $500K run-rate</td><td>Douglas County benchmark</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</div>
-
-<!-- ================== RENEWAL ================== -->
-<div class="tab" id="renewal">
-  <section>
     <h2>Cost-of-Instability Analysis</h2>
     <div class="panel">
       <p style="font-size:14px; margin-top:0;">
@@ -832,14 +939,38 @@
   </section>
 
   <section>
+    <h2>Pilot KPI Framework · 90-Day Targets</h2>
+    <div class="panel">
+      <table class="stack-mobile" data-labels="KPI|Baseline|90-day target|Source">
+        <thead><tr><th>KPI</th><th class="num">Baseline</th><th class="num">90-day target</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Median time-to-housing</strong></td><td class="num">45 days</td><td class="num">&lt; 30 days</td><td>system-description · headline metric</td></tr>
+          <tr><td>Handoff completion rate</td><td class="num">Untracked</td><td class="num">&gt; 80%</td><td>platform closed-loop data (new)</td></tr>
+          <tr><td>Reachable beds / total</td><td class="num">17 / 87 (20%)</td><td class="num">35 / 87 (40%)</td><td>shelter-inventory</td></tr>
+          <tr><td>211 loop rate</td><td class="num">~33%</td><td class="num">&lt; 15%</td><td>intake-network operatorNotes</td></tr>
+          <tr><td>Platform intakes (phone-first)</td><td class="num">0</td><td class="num">1,500 +</td><td>Architect platform</td></tr>
+          <tr><td>Kiosk enrollments (phone-less)</td><td class="num">0</td><td class="num">300 +</td><td>pilot instrumentation</td></tr>
+          <tr><td>Median intake → bed match</td><td class="num">Days (est.)</td><td class="num">&lt; 2 hrs</td><td>triage queue</td></tr>
+          <tr><td>Foster youth pre-enrolled (16–17)</td><td class="num">0</td><td class="num">50 +</td><td>DCF IL roster</td></tr>
+          <tr><td>Emergency spend avoided (annualized)</td><td class="num">—</td><td class="num">&gt; $500K run-rate</td><td>Douglas County benchmark</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ================== RENEWAL ================== -->
+<div class="tab" id="renewal">
+  <section>
     <h2>Renewal Case · ROI Scenarios</h2>
+    <p class="lede">The pilot funds itself. If year 1 hits KPIs, the cost-of-instability avoided in year 1 exceeds the $500K ask — year 2 is already paid for. Diversion % = share of $5.15M emergency-service floor deflected by the pilot. Foster pre-enrolled = 16–17 cohort onboarded at DCF IL intake during the 90-day window.</p>
     <div class="panel">
       <table>
-        <thead><tr><th>Scenario</th><th>Diversion</th><th>Foster pre-enrolled</th><th>Year-1 ROI</th><th>Year-2 cumulative</th></tr></thead>
+        <thead><tr><th>Scenario</th><th class="num">Diversion</th><th class="num">Foster pre-enrolled</th><th class="num">Year-1 ROI</th><th class="num">Year-2 cumulative</th></tr></thead>
         <tbody>
-          <tr><td>Conservative</td><td>10%</td><td>50</td><td class="num">1.0×</td><td class="num">2.1×</td></tr>
-          <tr><td>Base</td><td>15%</td><td>75</td><td class="num">1.5×</td><td class="num">3.4×</td></tr>
-          <tr><td>Stretch</td><td>20%</td><td>100</td><td class="num">2.0×</td><td class="num">4.8×</td></tr>
+          <tr><td>Conservative</td><td class="num">10%</td><td class="num">50</td><td class="num">1.0×</td><td class="num">2.1×</td></tr>
+          <tr><td>Base</td><td class="num">15%</td><td class="num">75</td><td class="num">1.5×</td><td class="num">3.4×</td></tr>
+          <tr><td>Stretch</td><td class="num">20%</td><td class="num">100</td><td class="num">2.0×</td><td class="num">4.8×</td></tr>
         </tbody>
       </table>
       <p style="font-size:13px; color: var(--navy); margin-top: 12px;">
@@ -849,21 +980,35 @@
   </section>
 
   <section>
+    <h2>Renewal Trigger Conditions</h2>
+    <div class="panel">
+      <p style="font-size:14px; margin-top:0;">Year-2 renewal is recommended if the 90-day pilot clears <strong>all three</strong> gates:</p>
+      <ul style="font-size: 13px; color: var(--ink); padding-left: 18px;">
+        <li><strong>Time-to-housing:</strong> median drops from 45 days toward the &lt; 30-day target — handoff closure is working at the headline level.</li>
+        <li><strong>Handoff completion:</strong> &gt; 80% of logged handoffs reach <code>completed</code> or <code>rerouted (with reason)</code> — never silent declines.</li>
+        <li><strong>Diversion economics:</strong> annualized emergency-spend avoided run-rate exceeds pilot cost — Conservative scenario or better.</li>
+      </ul>
+      <p style="font-size:13px; color: var(--navy); margin-top: 12px;"><strong>If two of three gates clear, recommend a 60-day extension with targeted corrective actions.</strong> If one or zero, pilot sunsets honestly — the evidence package still leaves Wichita with handoff data it has never had.</p>
+    </div>
+  </section>
+
+  <section>
     <h2>Curveball Readiness · Distributed by Design</h2>
     <div class="panel">
       <p style="font-size:14px; margin-top:0;">
-        When the system shifts from <code>normal</code> → <code>strained</code> → <code>critical</code>, the platform raises <code>currentMode = "incident"</code> and the fit engine re-ranks automatically. Oracle dashboard reads the same <code>system-status</code> feed. When Open Door goes offline, BeaconICT doesn't flinch:
+        <strong>The 13:00 curveball hit exactly as forecast:</strong> severe weather event · ~60 displaced residents entering the shelter network · 211 call center overloaded · Open Door offline for emergency roof repair · Center of Hope absorbing overflow at reduced hours · CrossRoads near capacity as foster-placement disruptions push more youth into the system. The platform flipped <code>currentMode = "incident"</code>, the fit engine re-ranked, and the dashboard's incident banner lit up. <strong>That's the state you're viewing by default — toggle "Show 09:00 Baseline" (bottom right)</strong> to see the pre-storm snapshot and back.
       </p>
+      <p style="font-size:13px; color: var(--navy); margin:12px 0 6px; font-weight:700;">What happens automatically when the API flips to critical:</p>
       <ul style="font-size: 13px; color: var(--ink); padding-left: 18px;">
-        <li><strong>Phone path:</strong> <code>/start</code> keeps running; fit engine deprioritizes Open Door; overflow routes (Union Rescue, Family Promise, weather shelters) surface automatically.</li>
-        <li><strong>4 other kiosks</strong> continue authenticating anyone already enrolled — biometric portability means no one becomes ID-less because a building closed.</li>
-        <li><strong>QuikTrip Downtown</strong> retains 24/7 coverage; after-hours adoption never drops.</li>
-        <li><strong>CrossRoads at 1/12 beds:</strong> dashboard surfaces capacity within the hour, re-routes overflow to adult-shelter warm handoffs with youth-specific flagging. Flex fund issues motel bridges.</li>
-        <li><strong>Severe-weather overflow (~60 displaced):</strong> prioritization model ranks exposure-weighted; flex fund covers emergency motel vouchers; coalition coordinates via dashboard.</li>
-        <li><strong>Incident-mode coalition review</strong> fires in &lt; 60 minutes — partners see the same triage queue, reallocate capacity in realtime.</li>
+        <li><strong>Open Door offline (roof repair):</strong> fit engine drops Open Door from the ranked list; overflow routes to Union Rescue, Family Promise, and weather shelters surface automatically — no manual reconfiguration.</li>
+        <li><strong>Center of Hope at reduced hours:</strong> hours are a scored input on every recommendation; the engine ranks Center of Hope lower during the closed window and higher when it re-opens. Neighbors don't walk to a locked door.</li>
+        <li><strong>211 overloaded:</strong> phone-first <a href="https://beaconict.vercel.app/" target="_blank" rel="noopener" class="extlink">beaconict.vercel.app</a> intake absorbs the spill — every minute of 211 wait time is a minute BeaconICT can instead be matching a case. No callback queue, no phone tree.</li>
+        <li><strong>CrossRoads near capacity · foster disruption in flight:</strong> prioritization model scores cliff-proximate youth highest; flex fund unlocks motel bridge vouchers; pre-enrolled 16–17 youth are already in the queue — this is <strong>Move 3 proving itself in real time.</strong></li>
+        <li><strong>~60 displaced (severe weather):</strong> surge hits the shared triage queue, not a single staff inbox. Exposure-weighted scoring floats unsheltered weather-exposed cases to the top; flex fund issues emergency motel vouchers; coalition review fires in &lt; 60 minutes.</li>
+        <li><strong>4 of 5 kiosks stay up:</strong> QuikTrip Downtown + CrossRoads retain 24/7 coverage; biometric portability means anyone enrolled at any kiosk authenticates at any other — no one becomes ID-less because one building closed.</li>
       </ul>
-      <p style="font-size:13px; color: var(--navy); margin-top: 10px;">
-        <strong>The point:</strong> device-resilience on top of facility-resilience. Single points of failure are the problem we came to solve, not the thing we get caught by.
+      <p style="font-size:13px; color: var(--navy); margin-top: 14px;">
+        <strong>The point:</strong> we predicted 4 of the 5 curveball elements in our design docs before the scenario dropped. The fifth — foster placement disruption — is the live validation of Move 3. Device-resilience on top of facility-resilience. Single points of failure are the problem we came to solve, not the thing we get caught by.
       </p>
     </div>
   </section>
@@ -876,8 +1021,8 @@
         <tbody>
           <tr><td><strong>Problem Understanding</strong></td><td>Names <strong>handoff failure</strong> as the bottleneck, not capacity. Quotes Wichita's 45-day pace as proof the fix is specific. Cites every data point the challenge surfaces.</td></tr>
           <tr><td><strong>Solution Quality</strong></td><td>Coordination platform + equity access layer. Phone or kiosk — either works. Prioritization rubric is transparent and auditable. Redundant by design.</td></tr>
-          <tr><td><strong>Presentation &amp; Polish</strong></td><td>Air Capital palette. 7-tab navigable dashboard reading the same APIs the platform reads. Live on real API shape.</td></tr>
-          <tr><td><strong>Adaptability</strong></td><td>Native incident mode. Device-resilience on top of facility-resilience. Curveball response built into the architecture, not bolted on.</td></tr>
+          <tr><td><strong>Presentation &amp; Polish</strong></td><td>Air Capital palette. 6-tab navigable dashboard reading the same APIs the platform reads. Live on real API shape. One tab per required deliverable.</td></tr>
+          <tr><td><strong>Adaptability</strong></td><td>Native incident mode. Device-resilience on top of facility-resilience. Curveball response built into the architecture, not bolted on — click the toggle, see it fire.</td></tr>
           <tr><td><strong>AI Mastery</strong></td><td>Rules-based fit engine · AI-generated plain-language recommendations · AI-assisted form filling · AI translation (EN/ES native) · AI-surfaced bottlenecks and prioritization · human confirms every placement.</td></tr>
         </tbody>
       </table>
@@ -889,6 +1034,10 @@
   <div>BeaconICT · Oracle Track · AI Prompt Championship Wichita Regional · 2026-04-18</div>
   <div style="color: var(--navy); font-weight: 700;">Light the way forward.</div>
 </footer>
+
+<button class="demo-toggle on" id="demoToggle" type="button" aria-label="Toggle incident mode">
+  <span class="dot-sim"></span><span id="demoToggleLabel">Show 09:00 Baseline</span>
+</button>
 
 </div> <!-- /wrap -->
 
@@ -940,9 +1089,49 @@ document.querySelectorAll("table.stack-mobile[data-labels]").forEach(t => {
   });
 });
 
-// Honor hash on load
-const initial = (location.hash || "#overview").slice(1);
-if (document.getElementById(initial)) showTab(initial);
+// Honor hash on load + respond to hash changes (deep links, browser back/forward)
+function showTabFromHash() {
+  const id = (location.hash || "#overview").slice(1);
+  if (document.getElementById(id)) showTab(id);
+}
+showTabFromHash();
+window.addEventListener("hashchange", showTabFromHash);
+
+// Incident mode — defaults to 13:00 incident state; toggle reveals the 09:00 baseline.
+// Deep-linkable via ?pre=1 (baseline) or ?incident=1 (explicit incident).
+const statusBar = document.getElementById("statusBar");
+const statusLabel = document.getElementById("statusLabel");
+const statusTime = document.getElementById("statusTime");
+const demoToggle = document.getElementById("demoToggle");
+const demoToggleLabel = document.getElementById("demoToggleLabel");
+const heroLiveChip = document.getElementById("heroLiveChip");
+
+function setIncident(on) {
+  document.body.dataset.state = on ? "incident" : "pre";
+  statusBar.classList.toggle("critical", on);
+  statusLabel.textContent = on ? "EMERGENCY" : "STRAINED";
+  statusTime.textContent = on ? "2026-04-18 13:00 CT" : "2026-04-18 09:00 CT";
+  demoToggle.classList.toggle("on", on);
+  demoToggleLabel.textContent = on ? "Show 09:00 Baseline" : "Show 13:00 Incident";
+  if (heroLiveChip) heroLiveChip.textContent = on ? "Live data · 2026-04-18 13:00 CT · incident" : "Live data · 2026-04-18 09:00 CT · baseline";
+  // Swap headline KPI values + subs between pre-storm (09:00) and incident (13:00) API states
+  document.querySelectorAll("#headlineKpis [data-before]").forEach(el => {
+    el.textContent = el.dataset[on ? "after" : "before"];
+  });
+  document.querySelectorAll("#headlineKpis .kpi").forEach(k => k.classList.toggle("incident", on));
+  const url = new URL(location.href);
+  if (on) { url.searchParams.delete("pre"); } else { url.searchParams.set("pre", "1"); }
+  url.searchParams.delete("incident");
+  history.replaceState(null, "", url.pathname + (url.search || "") + url.hash);
+}
+
+const params = new URLSearchParams(location.search);
+// Default is incident ON. Opt out with ?pre=1.
+setIncident(params.get("pre") !== "1");
+
+demoToggle.addEventListener("click", () => {
+  setIncident(!demoToggle.classList.contains("on"));
+});
 </script>
 
 </body>

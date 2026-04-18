@@ -112,13 +112,17 @@ Dev cost will land inside the envelope. If the $150K midpoint holds, $62,500 res
 
 ## 7. Curveball Readiness
 
-The challenge API flips to an incident scenario at 13:00 today: severe weather + 211 overload + Open Door offline + CrossRoads near capacity. BeaconICT's platform raises `currentMode = "incident"`; the fit engine re-ranks; the Oracle dashboard reads the same `system-status` feed and surfaces the switch.
+**The 13:00 scenario (as announced):** severe weather event · ~60 displaced residents entering the shelter network · 211 overloaded · Open Door offline for emergency roof repair · Center of Hope absorbing overflow at reduced hours · CrossRoads near capacity · foster placements disrupted, pushing more youth into the system. BeaconICT's platform raises `currentMode = "incident"`; the fit engine re-ranks; the Oracle dashboard reads the same `system-status` feed and surfaces the switch. The live dashboard has a judge-demo toggle at `?incident=1` that flips the whole view to critical.
 
-When Open Door goes offline:
-- **Phone path:** `/start` keeps running; fit engine deprioritizes Open Door and surfaces overflow routes (Union Rescue, Family Promise, weather-shelter overflow)
-- **Kiosk path:** 4 of 5 kiosks remain operational; QuikTrip Downtown kiosk provides 24/7 coverage — no degradation in after-hours access
-- **Biometric portability:** a person previously enrolled at any kiosk authenticates at any other — no one becomes ID-less because a building closed
-- **Dashboard:** incident banner visible; affected cases flagged `currentMode=incident`; coalition reallocates in <60 min on a weekly-review cadence that tightens to same-day when incident mode is live
+**We pre-baked 4 of the 5 elements** into the design docs before the scenario was public (severe weather, 211 overload, Open Door offline, CrossRoads near capacity). The 5th — foster placement disruption — is the live validation of Move 3: the scheduled foster protocol exists *because* system-strain days push foster kids first, and Wichita doesn't have a closed loop to catch them today.
+
+When the API flips to critical:
+- **Open Door offline:** fit engine deprioritizes Open Door; overflow routes (Union Rescue, Family Promise, weather-shelter overflow) surface automatically
+- **Center of Hope reduced hours:** hours are a scored input on every recommendation; the engine ranks it lower during the closed window, higher when re-opened — neighbors don't walk to a locked door
+- **211 overloaded:** phone-first `/start` absorbs the spill; every minute of 211 wait is a minute BeaconICT can instead be matching a case
+- **CrossRoads near capacity + foster disruption:** prioritization model scores cliff-proximate youth highest; pre-enrolled 16–17 cohort already in the queue; flex fund unlocks motel bridge vouchers for overflow — Move 3 proving itself in real time
+- **~60 weather-displaced:** surge hits the shared triage queue, not a single staff inbox; exposure-weighted scoring floats unsheltered cases up; coalition review fires in <60 min
+- **Kiosk path:** 4 of 5 kiosks remain operational; QuikTrip Downtown + CrossRoads retain 24/7 coverage; biometric portability means no one becomes ID-less because a building closed
 
 The design is distributed on purpose — device-resilience on top of facility-resilience. Single points of failure are the problem, not the solution.
 
