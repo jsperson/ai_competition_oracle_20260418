@@ -1,21 +1,33 @@
-graph TD
-    A[Supply Arrives at Harvesters] --> B[Log & Categorize]
-    B --> C{Perishable?}
-    C -->|Yes - Expedited| D[AI Route: < 18 hrs]
-    C -->|No - Standard| E[AI Route: < 48 hrs]
-    D --> F{Capacity Check}
-    E --> F
-    F -->|Within Capacity| G[Dispatch to Pantry]
-    F -->|Over Capacity| H[Redistribute to Secondary]
-    H --> G
-    G --> I[Bilingual Community Alert]
-    I --> J[Pantry Distribution]
-    J --> K[Check-in: People Served + Lbs]
-    K --> L[Real-Time Dashboard Update]
-    L --> M{Issue Detected?}
-    M -->|P1: Pantry Empty| N[Emergency Dispatch 4hr]
-    M -->|P2: Demand Spike| O[Increase Frequency]
-    M -->|No Issues| P[Continue Standard Ops]
-    N --> G
-    O --> G
-    P -.-> A
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#0B2545","primaryTextColor":"#ffffff","primaryBorderColor":"#0B2545","lineColor":"#6B7280","fontFamily":"Inter, system-ui"}}}%%
+flowchart TD
+    A([Person in crisis]) --> B{Where do they show up?}
+    B -->|City Hall| K1[Kiosk 1]
+    B -->|Second Light| K2[Kiosk 2]
+    B -->|Advanced Learning Library| K3[Kiosk 3]
+    B -->|QuikTrip 24/7| K4[Kiosk 4]
+    B -->|CrossRoads 24/7| K5[Kiosk 5]
+
+    K1 & K2 & K3 & K4 & K5 --> E[Kiosk enrollment: City ID form + biometric]
+    E --> P[Paper pass printed — same-day shelter access]
+    P --> R[(Shared intake record: biometric + pending ID#)]
+
+    R --> M{Dashboard matches<br/>to best-fit bed / service}
+    M -->|Emergency bed| EB[Shelter intake]
+    M -->|Family| FS[Family Promise / St. Anthony]
+    M -->|Youth 18-24| CR[CrossRoads / BRIDGES]
+    M -->|Supportive housing| PSH[HumanKind PSH queue]
+    M -->|Stabilization docs| DOC[Doc queue: City ID · SSA · KanCare · SNAP]
+
+    EB & FS & CR & PSH & DOC --> CM[Case manager assigned — warm handoff in dashboard]
+    CM --> FU{Foster-youth flag?}
+    FU -->|Yes| IL[DCF Independent Living: scheduled milestones 16 to 21]
+    FU -->|No| RH[Rapid rehousing or Housing First pathway]
+
+    IL & RH --> H([Stable housing — 80% 2-yr retention])
+
+    classDef kiosk fill:#D8315B,stroke:#0B2545,color:#fff,stroke-width:1px
+    classDef data fill:#F4D35E,stroke:#0B2545,color:#0B2545,stroke-width:1px
+    classDef outcome fill:#2FA36A,stroke:#0B2545,color:#fff,stroke-width:2px
+    class K1,K2,K3,K4,K5 kiosk
+    class R,M data
+    class H outcome

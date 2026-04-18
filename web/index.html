@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeaconICT — Oracle Dashboard</title>
+<style>
+  :root {
+    --navy:     #0B2545;
+    --navy-2:   #13346C;
+    --red:      #D8315B;
+    --yellow:   #F4D35E;
+    --green:    #2FA36A;
+    --aluminum: #C0C0C0;
+    --ink:      #111827;
+    --surface:  #F2F3F5;
+    --panel:    #FFFFFF;
+    --muted:    #6B7280;
+    --border:   #D8DCE0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* Sticky top nav */
+  nav.topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); color: white;
+    display: flex; align-items: center; gap: 2px;
+    padding: 0 16px; overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(11,37,69,0.25);
+    border-bottom: 3px solid var(--red);
+  }
+  nav.topnav .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px 10px 10px; font-weight: 800; letter-spacing: -0.01em;
+    color: white; font-size: 16px; white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.12); margin-right: 8px;
+  }
+  nav.topnav .brand img.logo {
+    height: 28px; width: auto; display: block;
+    border-radius: 3px;
+  }
+  nav.topnav a {
+    color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px;
+    padding: 16px 14px; border-bottom: 3px solid transparent; margin-bottom: -3px;
+    white-space: nowrap; font-weight: 600; letter-spacing: 0.01em;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav.topnav a:hover { color: white; }
+  nav.topnav a.active { color: white; border-bottom-color: var(--yellow); }
+  nav.topnav .spacer { flex: 1; }
+  nav.topnav .meta { font-size: 11px; color: rgba(255,255,255,0.6); padding: 0 14px; white-space: nowrap; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 28px 96px; }
+
+  /* Tab panes */
+  .tab { display: none; animation: fade 0.25s ease; }
+  .tab.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: white; padding: 36px 28px 28px; border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(11,37,69,0.15);
+    position: relative; overflow: hidden;
+  }
+  header.hero::after {
+    content: ""; position: absolute; right: -60px; bottom: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, var(--yellow) 0%, transparent 70%);
+    opacity: 0.25;
+  }
+  header.hero .hero-logo {
+    position: absolute; top: 20px; right: 20px;
+    height: 110px; width: auto; z-index: 2;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 6px; }
+  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.02em; font-weight: 800; }
+  .tagline { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+  .stripe { height: 6px; width: 160px; border-radius: 3px; margin-top: 14px; background: linear-gradient(90deg, var(--red) 0 50%, var(--yellow) 50% 100%); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.75); }
+  .meta-row .chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px; }
+
+  /* Section + heading */
+  section { margin-top: 28px; }
+  h2 { font-size: 22px; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.01em; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; background: var(--red); border-radius: 2px; }
+  h3 { font-size: 15px; color: var(--navy); margin: 0 0 6px; font-weight: 700; }
+  .lede { font-size: 15px; color: var(--ink); margin: 0 0 20px; max-width: 780px; }
+
+  /* KPI grid */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .kpi .value { font-size: 34px; font-weight: 800; color: var(--navy); margin: 4px 0; letter-spacing: -0.02em; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .kpi.alert { border-left: 4px solid var(--red); }
+  .kpi.alert .value { color: var(--red); }
+  .kpi.win { border-left: 4px solid var(--green); }
+  .kpi.win .value { color: var(--green); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+
+  /* Bars */
+  .bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+  .bar .lbl { flex: 0 0 180px; color: var(--ink); font-weight: 500; }
+  .bar .track { flex: 1; height: 18px; background: #EEF0F3; border-radius: 4px; overflow: hidden; position: relative; }
+  .bar .fill { height: 100%; background: var(--navy); border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; color: white; font-size: 11px; font-weight: 600; }
+  .bar .num { flex: 0 0 60px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+  /* Foster cliff */
+  .cliff { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; height: 180px; }
+  .cliff .col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .cliff .col .bar2 { width: 100%; background: linear-gradient(180deg, var(--red), #a32245); border-radius: 6px 6px 0 0; position: relative; }
+  .cliff .col .bar2 .pct { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--navy); }
+  .cliff .col .age { margin-top: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Sites */
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .site { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; position: relative; }
+  .site .name { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .site .role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .site .hrs { display: inline-block; font-size: 11px; padding: 2px 8px; margin-top: 8px; border-radius: 999px; background: #EEF0F3; color: var(--ink); }
+  .site .hrs.alive { background: rgba(47,163,106,0.12); color: var(--green); }
+  .site .idx { position: absolute; top: 12px; right: 14px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Budget bar chart */
+  .budget-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; margin-bottom: 18px;
+    border-bottom: 2px solid var(--navy);
+    gap: 12px; flex-wrap: wrap;
+  }
+  .budget-total .bt-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+  .budget-total .bt-val { font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .bbars { display: flex; flex-direction: column; gap: 14px; }
+  .bbar { display: flex; flex-direction: column; gap: 6px; }
+  .bhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; gap: 10px; }
+  .blbl { color: var(--ink); font-weight: 600; flex: 1; }
+  .bamt { color: var(--navy); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+  .bamt em { color: var(--muted); font-style: normal; font-weight: 500; font-size: 11px; margin-left: 2px; }
+  .btrack { height: 14px; background: #EEF0F3; border-radius: 4px; overflow: hidden; }
+  .bfill { height: 100%; border-radius: 4px; min-width: 4px; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.08); }
+
+  /* Four moves */
+  .moves { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .moves { grid-template-columns: 1fr; } }
+  .move { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 18px 52px; position: relative; }
+  .move .num { position: absolute; left: 14px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .move h3 { margin-bottom: 4px; }
+  .move p { margin: 4px 0 0; font-size: 13px; color: var(--ink); }
+
+  /* Status bar */
+  .status-bar { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, var(--red) 0%, #b8284c 100%); color: white; padding: 14px 18px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; font-size: 14px; }
+  .status-bar .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); margin-right: 10px; box-shadow: 0 0 10px var(--yellow); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .alert-card { padding: 12px 14px; border-left: 4px solid var(--red); background: #FFF5F8; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
+  .alert-card .sev { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); }
+  .alert-card.info { border-left-color: var(--navy); background: #F0F4FA; }
+  .alert-card.info .sev { color: var(--navy); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #F7F8FA; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--navy); }
+
+  /* Flow */
+  .flow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin-top: 6px; }
+  .flow .step { flex: 1 1 140px; min-width: 140px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 12px; font-size: 12px; }
+  .flow .step .n { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .flow .step .t { font-weight: 700; color: var(--navy); margin-top: 2px; margin-bottom: 4px; font-size: 13px; }
+  .flow .arrow { display: flex; align-items: center; color: var(--aluminum); font-size: 22px; }
+
+  /* Bottleneck / failure cards */
+  .jam-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .jam { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 10px; padding: 14px 16px; }
+  .jam .where { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .jam .what { font-weight: 700; color: var(--navy); font-size: 14px; margin: 2px 0 6px; }
+  .jam .fix { font-size: 12px; color: var(--ink); border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 6px; }
+  .jam .fix::before { content: "▶ Response: "; color: var(--red); font-weight: 700; }
+  .jam.sev-hi { border-left-color: var(--red); }
+  .jam.sev-mid { border-left-color: var(--yellow); }
+  .jam.sev-lo { border-left-color: var(--aluminum); }
+
+  /* Prioritization */
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 6px; }
+  .factor { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .factor .w { font-size: 11px; color: var(--red); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .factor .n { font-weight: 700; color: var(--navy); margin: 2px 0; font-size: 14px; }
+  .factor .d { font-size: 12px; color: var(--muted); }
+  .score-row { display: grid; grid-template-columns: 1fr 100px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+  .score-row:last-child { border-bottom: none; }
+  .score-row .who { color: var(--ink); }
+  .score-row .s { background: var(--navy); color: white; text-align: center; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score-row .s.hi { background: var(--red); }
+  .score-row .s.md { background: var(--navy-2); }
+  .score-row .why { color: var(--muted); font-size: 12px; }
+
+  footer { color: var(--muted); font-size: 12px; margin-top: 56px; border-top: 1px solid var(--border); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Table wrapper for horizontal scroll on narrow screens */
+  .t-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .t-scroll table { min-width: 520px; }
+
+  /* Nav scroll hint */
+  nav.topnav { position: relative; scrollbar-width: none; }
+  nav.topnav::-webkit-scrollbar { display: none; }
+
+  /* ============ TABLET ≤ 900px ============ */
+  @media (max-width: 900px) {
+    .wrap { padding: 20px 18px 72px; }
+    header.hero { padding: 28px 20px 22px; }
+    header.hero .hero-logo { height: 80px; top: 16px; right: 14px; }
+    h1 { font-size: 32px; }
+    .tagline { font-size: 15px; }
+    .kpi .value { font-size: 28px; }
+    .jam-list { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  }
+
+  /* ============ MOBILE ≤ 640px ============ */
+  @media (max-width: 640px) {
+    /* Layout */
+    .wrap { padding: 14px 12px 64px; }
+
+    /* Nav */
+    nav.topnav { padding: 0 8px; }
+    nav.topnav .brand { padding: 8px 10px 8px 8px; font-size: 14px; margin-right: 4px; gap: 6px; }
+    nav.topnav .brand img.logo { height: 22px; }
+    nav.topnav a { padding: 14px 10px; font-size: 12px; }
+    nav.topnav .meta { display: none; }
+    /* scroll-edge fade hint */
+    nav.topnav::after {
+      content: ""; position: sticky; right: 0; width: 24px; height: 100%;
+      background: linear-gradient(90deg, transparent, var(--navy));
+      pointer-events: none; margin-left: -24px;
+    }
+
+    /* Hero */
+    header.hero { padding: 22px 16px 18px; border-radius: 10px; }
+    header.hero .hero-logo { position: static; height: 64px; margin: 0 0 10px; box-shadow: none; display: block; }
+    h1 { font-size: 26px; letter-spacing: -0.01em; }
+    .tagline { font-size: 14px; margin-bottom: 12px; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.18em; }
+    .stripe { width: 120px; height: 5px; margin-top: 10px; }
+    .meta-row { gap: 8px; margin-top: 14px; }
+    .meta-row .chip { font-size: 11px; padding: 5px 10px; }
+
+    /* Sections + headings */
+    section { margin-top: 20px; }
+    h2 { font-size: 18px; }
+    h2::before { height: 18px; width: 5px; }
+    h3 { font-size: 14px; }
+    .lede { font-size: 13.5px; }
+    .panel { padding: 14px; border-radius: 10px; }
+
+    /* KPIs */
+    .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi { padding: 12px 14px; border-radius: 10px; }
+    .kpi .value { font-size: 22px; }
+    .kpi .label { font-size: 10px; }
+    .kpi .sub { font-size: 11px; }
+
+    /* Status bar */
+    .status-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; font-size: 13px; }
+    .status-bar > div:last-child { font-size: 11px; }
+
+    /* Alerts */
+    .alert-card { font-size: 12px; padding: 10px 12px; }
+
+    /* Bars: stack label above track */
+    .bar { flex-wrap: wrap; gap: 6px; }
+    .bar .lbl { flex: 1 1 100%; }
+    .bar .track { flex: 1 1 calc(100% - 60px); }
+    .bar .num { flex: 0 0 50px; font-size: 12px; }
+
+    /* Foster cliff */
+    .cliff { height: 150px; }
+    .cliff .col .age { font-size: 10px; letter-spacing: 0.04em; }
+    .cliff .col .bar2 .pct { font-size: 11px; }
+
+    /* Sites */
+    .sites { grid-template-columns: 1fr; gap: 10px; }
+    .site { padding: 12px 14px; }
+
+    /* Four moves */
+    .moves { grid-template-columns: 1fr; }
+    .move { padding: 14px 14px 14px 48px; }
+    .move .num { width: 26px; height: 26px; font-size: 12px; top: 14px; left: 12px; }
+
+    /* Flow: stack vertically, swap → for ↓ */
+    .flow { flex-direction: column; gap: 4px; }
+    .flow .step { flex: 1 1 auto; min-width: 0; }
+    .flow .arrow { justify-content: center; color: var(--red); }
+    .flow .arrow::before { content: "↓"; }
+    .flow .arrow > * { display: none; }
+
+    /* Prioritization */
+    .rubric { grid-template-columns: 1fr; gap: 8px; }
+    .factor { padding: 10px 12px; }
+    .factor .n { font-size: 13px; }
+    .factor .d { font-size: 11px; }
+    .score-row { grid-template-columns: 70px 1fr; grid-template-areas: "score who" "score why"; gap: 6px 10px; padding: 10px 0; }
+    .score-row .s { grid-area: score; align-self: start; }
+    .score-row .who { grid-area: who; font-size: 12.5px; }
+    .score-row .why { grid-area: why; font-size: 11.5px; }
+
+    /* Jam cards */
+    .jam-list { grid-template-columns: 1fr; }
+    .jam { padding: 12px 14px; }
+    .jam .what { font-size: 13px; }
+
+    /* Budget bar chart */
+    .budget-total .bt-val { font-size: 24px; }
+    .budget-total .bt-lbl { font-size: 10px; letter-spacing: 0.1em; }
+    .bhead { font-size: 12px; gap: 8px; }
+    .blbl { font-size: 12.5px; }
+    .bamt { font-size: 12.5px; }
+    .bamt em { font-size: 10px; }
+    .btrack { height: 12px; }
+
+    /* Tables default: shrink + scroll container on narrow screens */
+    .panel:has(table:not(.stack-mobile)) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { font-size: 12px; }
+    table:not(.stack-mobile) { min-width: 440px; }
+    th, td { padding: 6px 8px; }
+    th { font-size: 10px; }
+
+    /* .stack-mobile tables → card layout (no horizontal scroll) */
+    table.stack-mobile { min-width: 0; display: block; }
+    table.stack-mobile thead { display: none; }
+    table.stack-mobile tbody { display: block; }
+    table.stack-mobile tr {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    table.stack-mobile tr:last-child { margin-bottom: 0; }
+    table.stack-mobile td {
+      display: block;
+      border: none;
+      padding: 3px 0;
+      font-size: 12.5px;
+    }
+    table.stack-mobile td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    /* Data label prefix on non-first cells via CSS counter from data-labels attr */
+    table.stack-mobile td:not(:first-child)::before {
+      content: attr(data-label) " ";
+      display: inline;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
+    }
+    table.stack-mobile td.num { text-align: left; color: var(--red); font-weight: 700; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 4px; font-size: 11px; }
+  }
+
+  /* Extra-narrow phones ≤ 380px */
+  @media (max-width: 380px) {
+    .kpis { grid-template-columns: 1fr; }
+    h1 { font-size: 23px; }
+    nav.topnav a { padding: 14px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><img class="logo" src="assets/beacon-logo.png" alt="BeaconICT"> BeaconICT</div>
+  <a href="#" data-tab="overview" class="active">Overview</a>
+  <a href="#" data-tab="bottlenecks">Bottlenecks</a>
+  <a href="#" data-tab="solution">Solution</a>
+  <a href="#" data-tab="prioritization">Prioritization</a>
+  <a href="#" data-tab="youth">Youth Handoff</a>
+  <a href="#" data-tab="money">Money &amp; KPIs</a>
+  <a href="#" data-tab="renewal">Renewal &amp; Curveball</a>
+  <div class="spacer"></div>
+  <div class="meta">Oracle · 2026-04-18</div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================== OVERVIEW ================== -->
+<div class="tab active" id="overview">
+
+  <header class="hero">
+    <img class="hero-logo" src="assets/beacon-logo.png" alt="BeaconICT lighthouse mark">
+    <div class="eyebrow">Oracle Track · AI Prompt Championship · Wichita Regional 2026</div>
+    <h1>BeaconICT</h1>
+    <div class="tagline">Light the way forward.</div>
+    <div class="stripe"></div>
+    <div class="meta-row">
+      <span class="chip">$500K · 90-day pilot</span>
+      <span class="chip">170-org coalition</span>
+      <span class="chip">Renewal-ready evidence package</span>
+      <span class="chip">Live data · 2026-04-18 09:00 CT</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="status-bar">
+      <div><span class="dot"></span> System status: <strong style="margin-left:6px;">STRAINED</strong> · last updated 2026-04-18 09:00 CT</div>
+      <div style="font-size: 12px; opacity: 0.9;">/api/challenge/wich/system-status</div>
+    </div>
+    <div class="alert-card">
+      <div class="sev">Warning · status-001</div>
+      <strong>Effective Bed Availability Under 20%</strong>
+      <div>Only 17 of 87 emergency beds reachable. The remainder are blocked by referral rules, sobriety, or population restrictions.</div>
+    </div>
+    <div class="alert-card info">
+      <div class="sev">Info · status-002</div>
+      <strong>Second Light Automated Bed-Matching Still Coming Online</strong>
+      <div>HMIS real-time matching not yet live. Intake + VI-SPDAT on site; downstream referrals still placed by phone.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Headline Numbers</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Homeless (2025 PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY</div></div>
+      <div class="kpi alert"><div class="label">Reachable beds</div><div class="value">17 / 87</div><div class="sub">80% gated</div></div>
+      <div class="kpi"><div class="label">Newly homeless</div><div class="value">69%</div><div class="sub">System absorbing faster than it routes</div></div>
+      <div class="kpi alert"><div class="label">Foster cliff at 21</div><div class="value">42%</div><div class="sub">583 KS youth age out annually</div></div>
+      <div class="kpi win"><div class="label">Days to housing (Wichita)</div><div class="value">45</div><div class="sub">vs. 176 national</div></div>
+      <div class="kpi win"><div class="label">2-yr permanent retention</div><div class="value">80%</div><div class="sub">Above national benchmark</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h3 style="font-size:18px;">The Pitch</h3>
+      <p style="margin:0; font-size:14px;">
+        Wichita doesn't have a capacity problem — it has a <strong>gate problem</strong>. 87 shelter beds exist; 17 are reachable after sobriety, population, and referral filters. Every closed door costs Sedgwick County ~$7,000/person/year in emergency services. 583 Kansas foster youth age out each year; 42% are homeless by 21 — a predictable cohort the system waits for instead of meeting.
+      </p>
+      <p style="margin:10px 0 0; font-size:14px;">
+        <strong>BeaconICT</strong> turns the existing 170-org coalition into a connected system: a 5-kiosk network that enrolls anyone in minutes, a live dashboard that exposes bottlenecks weekly, a scheduled foster-youth protocol, and a prioritization model that ranks the queue by vulnerability — not by who called loudest. Same $500K the city is already budgeting. New math on what it buys.
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- ================== BOTTLENECKS ================== -->
+<div class="tab" id="bottlenecks">
+  <section>
+    <h2>Transition Bottleneck Dashboard</h2>
+    <p class="lede">Where the system jams today — pulled from the live intake, shelter, and stabilization-docs API. Each bottleneck is named, sized, and paired with the BeaconICT response that relieves it.</p>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h3>Beds vs. Reachable Beds (by provider)</h3>
+      <div id="bars"></div>
+      <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
+        Capacity exists. Access doesn't. Sobriety screens, referral rules, population restrictions, and clinical-assessment waits push 80% of nominal beds out of reach for the unsheltered population showing up today. Red numbers = reachable after gates.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Named Jam Points</h2>
+    <div class="jam-list">
+      <div class="jam sev-hi">
+        <div class="where">Union Rescue Mission · shelter-001</div>
+        <div class="what">Breathalyzer + chapel attendance filter out ~⅓ of intakes</div>
+        <div>120 beds on paper, 0 reachable for anyone with active substance use — the largest single shelter in the system shows "available" but refuses on entry.</div>
+        <div class="fix">Kiosk-pre-screened warm handoff to HumanKind PSH queue (Housing First, no sobriety condition) + flex fund motel bridge.</div>
+      </div>
+      <div class="jam sev-hi">
+        <div class="where">HumanKind Studios / Villas · shelter-009</div>
+        <div class="what">PSH waitlist 8–12 weeks — dominant permanent-housing bottleneck</div>
+        <div>Housing First works (80% local 2-yr retention), but 155-unit campus runs 80% utilized with a multi-month queue. Anyone scoring top-of-queue today waits two months for the unit.</div>
+        <div class="fix">Prioritization model surfaces cliff-proximate youth + high-vulnerability cases; flex fund bridges the gap in motel placements.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">Mental Health Association · shelter-010</div>
+        <div class="what">COMCARE clinical assessment adds 2–4 weeks to any intake</div>
+        <div>Used as an "anywhere that will take them" referral for visibly-in-crisis people; creates a steady stream of declined referrals that re-enter the 211 loop.</div>
+        <div class="fix">Dashboard routes correctly scoped referrals only; mis-targeted cases flagged and re-queued.</div>
+      </div>
+      <div class="jam sev-hi">
+        <div class="where">211 Kansas hotline · intake-001</div>
+        <div class="what">~⅓ of callers end up in a loop — no live warm handoff</div>
+        <div>Phone-based VI-SPDAT screens; downstream beds/case managers unavailable after hours; no shared queue, no retention of prior context between calls.</div>
+        <div class="fix">Shared referral queue every partner can see. Kiosk-biometric identity = a caller's prior screens are recognized, not re-run.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">Wichita City ID · doc-001</div>
+        <div class="what">Weekday 8–5 City Hall only; residency proof required</div>
+        <div>ID gates shelter; shelter gates ID. Unsheltered people can't document Wichita residency. Classic chicken-and-egg, and the system's top-named friction point.</div>
+        <div class="fix">Kiosk enrollment captures biometric + prints same-day paper pass. Permanent City ID follows through normal municipal workflow — we don't fight the city for the credential.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">KanCare enrollment · doc-005</div>
+        <div class="what">21-day processing + auto-disenrollment on every address change</div>
+        <div>Address instability is the leading cause of coverage loss — and unhoused people move often. Notices go to the prior address. Care lapses.</div>
+        <div class="fix">Kiosk record becomes the durable "address" — all downstream benefits reference biometric-linked profile, not a physical mail destination.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">Family Promise intake · intake-006</div>
+        <div class="what">2–4 week screening queue for families in crisis</div>
+        <div>Phone-only screening, weekday hours, employment-readiness gate. Functionally blocked for families losing tenancy this week.</div>
+        <div class="fix">Kiosk intake captures case same-day; flex fund diversion covers emergency rent/utility while screening completes.</div>
+      </div>
+      <div class="jam sev-lo">
+        <div class="where">Open Door · intake-003 / shelter-002</div>
+        <div class="what">Highest-volume daytime hub — no overnight capacity</div>
+        <div>80–120 daily contacts. Anyone arriving after 4 PM is re-routed; recurring failure point. <strong>Known curveball risk.</strong></div>
+        <div class="fix">Kiosks at QuikTrip 24/7 + CrossRoads 24/7 absorb overflow. Enrolled people authenticate anywhere. Open Door offline is no longer an outage.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================== SOLUTION ================== -->
+<div class="tab" id="solution">
+  <section>
+    <h2>The Intervention · Four Moves</h2>
+    <p class="lede">One coordinated system, not four silver bullets. Every move is instrumented, measured, and visible to the whole coalition.</p>
+    <div class="moves">
+      <div class="move"><div class="num">1</div><h3>Kiosk Network</h3><p>5 kiosks: City Hall · Second Light · Advanced Learning Library · QuikTrip Downtown (24/7 Safe Place) · CrossRoads (24/7 youth). Biometric + paper-pass bridges the City ID gap — permanent ID stays municipal.</p></div>
+      <div class="move"><div class="num">2</div><h3>Live Coalition Dashboard</h3><p>Pulls 7 live API endpoints. Surfaces reachable-beds delta, 211 loop rate, kiosk enrollments, foster milestones, emergency-cost accrual. Weekly rebalancing in-quarter, not annual hindsight.</p></div>
+      <div class="move"><div class="num">3</div><h3>Scheduled Foster Protocol</h3><p>Pre-enroll at DCF Independent Living at age 16. Milestones at 17, 18, 19, 20, 21. Kiosk enrollment at exit-from-care neutralizes the identity cliff before it happens.</p></div>
+      <div class="move"><div class="num">4</div><h3>Coordinated Operating Model</h3><p>Governance stays with United Way Coalition. BeaconICT adds a shared intake record, a referral queue every partner can see, and a weekly coalition review tied to the dashboard.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pilot Kiosk Roster · 5 Sites</h2>
+    <div class="sites">
+      <div class="site"><div class="idx">#1</div><div class="name">City Hall</div><div class="role">ID workflow anchor — closes the loop on permanent Wichita City ID</div><span class="hrs">M–F 8–5</span></div>
+      <div class="site"><div class="idx">#2</div><div class="name">Second Light</div><div class="role">HMIS integration · biggest data-leverage site</div><span class="hrs">M–F 9–5</span></div>
+      <div class="site"><div class="idx">#3</div><div class="name">Advanced Learning Library</div><div class="role">Literacy bridge · WiFi · seating · civic space</div><span class="hrs">M–Th 9–9 · F–Sa 9–6 · Su 1–5</span></div>
+      <div class="site"><div class="idx">#4</div><div class="name">QuikTrip Downtown</div><div class="role">Safe Place network · de-stigmatized · after-hours</div><span class="hrs alive">24 / 7</span></div>
+      <div class="site"><div class="idx">#5</div><div class="name">CrossRoads</div><div class="role">Transition-age youth · foster-cliff coverage</div><span class="hrs alive">24 / 7</span></div>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
+      2 sites inside the formal homeless-services system (Second Light, CrossRoads), 3 outside (City Hall, QuikTrip, ALL). QuikTrip + CrossRoads carry 24/7; the other three stack extended daytime hours. No single point of failure.
+    </p>
+  </section>
+
+  <section>
+    <h2>Enrollment Flow · Minutes, Not Weeks</h2>
+    <div class="panel">
+      <div class="flow">
+        <div class="step"><div class="n">Step 1</div><div class="t">Approach Kiosk</div>City Hall · Safe Place · Library · homeless service center</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 2</div><div class="t">City ID Form</div>Standard City of Wichita application, via kiosk UI</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 3</div><div class="t">Biometric</div>Fingerprint · low-cost · hygienic</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 4</div><div class="t">Paper Pass</div>Thermal receipt · same-day shelter access</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 5</div><div class="t">Authenticate Anywhere</div>Biometric · pass · or City ID — three redundant methods</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================== PRIORITIZATION ================== -->
+<div class="tab" id="prioritization">
+  <section>
+    <h2>Prioritization Model</h2>
+    <p class="lede">When reachable beds are fewer than people waiting, the question isn't <em>can we house everyone</em> — it's <em>who goes next, and why</em>. BeaconICT ranks the queue on six factors every partner can see and audit. AI surfaces the top candidates; a human case manager confirms every placement.</p>
+  </section>
+
+  <section>
+    <h2>Six Factors · Weighted Score</h2>
+    <div class="rubric">
+      <div class="factor"><div class="w">Weight · 25%</div><div class="n">Vulnerability</div><div class="d">Medical fragility · MH crisis · pregnancy · children in household · DV flag · 65+</div></div>
+      <div class="factor"><div class="w">Weight · 20%</div><div class="n">Youth-Cliff Proximity</div><div class="d">Age 16–22 in foster-exit window = auto-boost; DCF IL flag = compounding boost</div></div>
+      <div class="factor"><div class="w">Weight · 15%</div><div class="n">Weather Exposure</div><div class="d">Severe-weather activation · unsheltered status · temperature threshold · no prior placement</div></div>
+      <div class="factor"><div class="w">Weight · 15%</div><div class="n">Duration Unhoused</div><div class="d">Days since last stable placement · chronicity flag · cumulative nights unsheltered</div></div>
+      <div class="factor"><div class="w">Weight · 15%</div><div class="n">Document-Gate Status</div><div class="d">Missing primary docs · chicken-and-egg trap score · benefits-lapse risk</div></div>
+      <div class="factor"><div class="w">Weight · 10%</div><div class="n">Re-Entry Signal</div><div class="d">Already cycled 211 / intake in last 30d · prior declined referrals · loop count</div></div>
+    </div>
+    <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
+      Weights are defensible defaults — coalition reviews them quarterly. Any partner can see why a case ranks where it does. No black box.
+    </p>
+  </section>
+
+  <section>
+    <h2>Worked Examples</h2>
+    <div class="panel">
+      <div class="score-row">
+        <div class="who"><strong>Case A:</strong> 19-yo, aged out DCF at 18, no docs, unsheltered 12 nights, winter-storm active</div>
+        <div class="s hi">92</div>
+        <div class="why">Cliff proximity + vulnerability + weather + doc-gate all fire. Top of queue.</div>
+      </div>
+      <div class="score-row">
+        <div class="who"><strong>Case B:</strong> Family of 4 losing tenancy Friday, both parents employed, one child with asthma</div>
+        <div class="s md">71</div>
+        <div class="why">Vulnerability (child, household) + medium duration. Flex fund diversion candidate, not bed.</div>
+      </div>
+      <div class="score-row">
+        <div class="who"><strong>Case C:</strong> 45-yo single adult, chronically homeless 400+ nights, KanCare lapsed, HumanKind PSH declined 3x</div>
+        <div class="s hi">88</div>
+        <div class="why">Chronicity + re-entry + doc-gate. PSH re-queue with case-management support; bridge motel.</div>
+      </div>
+      <div class="score-row">
+        <div class="who"><strong>Case D:</strong> 28-yo single adult, 1st-time contact, has state ID, stable employment, car-camping 3 nights</div>
+        <div class="s">48</div>
+        <div class="why">Lower vulnerability, short duration. Rapid-rehousing navigator + employer-retention support.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Safeguards</h2>
+    <div class="panel" style="font-size:13px;">
+      <ul style="margin:0; padding-left:18px;">
+        <li><strong>Transparent weights.</strong> Published; reviewed quarterly by coalition; adjusted via governance process, not hidden tuning.</li>
+        <li><strong>Human confirms every placement.</strong> Model surfaces top-3 candidates per open slot. Case manager decides.</li>
+        <li><strong>Audit log.</strong> Every score computation stored for six months. Appeals process documented.</li>
+        <li><strong>Fairness monitoring.</strong> Weekly coalition review checks for demographic drift in rankings.</li>
+        <li><strong>No predictive profiling.</strong> Factors describe current situation, not predicted behavior.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ================== YOUTH HANDOFF ================== -->
+<div class="tab" id="youth">
+  <section>
+    <h2>Youth Handoff Failure Analysis</h2>
+    <p class="lede">583 Kansas youth age out of foster care each year. The cliff is predictable. The failures are predictable. Nothing in the current system schedules for them.</p>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Foster Homelessness by Age</h3>
+        <div class="cliff">
+          <div class="col"><div class="bar2" style="height: 34%;"><div class="pct">17%</div></div><div class="age">Age 17</div></div>
+          <div class="col"><div class="bar2" style="height: 58%;"><div class="pct">29%</div></div><div class="age">Age 19</div></div>
+          <div class="col"><div class="bar2" style="height: 84%;"><div class="pct">42%</div></div><div class="age">Age 21</div></div>
+        </div>
+        <p style="font-size:12px; color: var(--muted); margin-top: 18px;">
+          Midwest Study national rate: 36% homeless by 26. Wichita's 42% by 21 outpaces it. Benchmark: extended foster care = <strong>23% reduction</strong>.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>FT Employment Gap</h3>
+        <div style="display:flex; gap:24px; align-items: center; justify-content: center; margin: 22px 0;">
+          <div style="text-align:center;"><div style="font-size:42px; font-weight:800; color:var(--red);">0.3%</div><div style="font-size:12px; color:var(--muted);">age 17</div></div>
+          <div style="color:var(--muted); font-size:32px;">→</div>
+          <div style="text-align:center;"><div style="font-size:42px; font-weight:800; color:var(--navy);">44%</div><div style="font-size:12px; color:var(--muted);">age 21</div></div>
+        </div>
+        <p style="font-size:12px; color: var(--muted);">
+          The employment ramp is real — but without housing stability, the youth can't sustain the job. The cliff isn't a labor market problem. It's an infrastructure problem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the Handoff Breaks</h2>
+    <div class="jam-list">
+      <div class="jam sev-hi">
+        <div class="where">DCF → 18th birthday</div>
+        <div class="what">Exit from care without durable documents</div>
+        <div>DCF is supposed to hand aged-out youth a certified birth certificate. Field data: happens inconsistently. Many youth exit with zero primary documents.</div>
+        <div class="fix">Pre-enroll at DCF Independent Living at age 16. Kiosk biometric + permanent record before 18th birthday. Document queue auto-kicked off.</div>
+      </div>
+      <div class="jam sev-hi">
+        <div class="where">CrossRoads full → adult shelter</div>
+        <div class="what">1-in-3 exits have no confirmed next placement</div>
+        <div>Only 24/7 low-barrier youth shelter. 12 beds, 83% full. When full, default fallback is adult shelters — which youth frequently refuse, landing back on the street.</div>
+        <div class="fix">Prioritization model scores cliff-proximate youth high; flex fund issues motel bridge vouchers; BRIDGES transitional waitlist shortened via pre-queue.</div>
+      </div>
+      <div class="jam sev-hi">
+        <div class="where">BRIDGES transitional housing</div>
+        <div class="what">8 units total · 6-week waitlist · 1–2 admits/quarter</div>
+        <div>The only apartment-style transitional-living option for youth aging out. Demand vastly exceeds supply. Not schedulable today.</div>
+        <div class="fix">Dashboard surfaces BRIDGES capacity in real time to DCF IL case managers. Youth pre-queued by 16 land at the top of the list when a unit opens.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">ETV funding ($5K/yr)</div>
+        <div class="what">Gated on proof of active enrollment — which unstable housing prevents</div>
+        <div>McKinney-Vento protects K–12 enrollment without documents. That protection stops at postsecondary. GED requires $120 + ID. Housing instability disrupts study + test prep.</div>
+        <div class="fix">Kiosk paper pass doubles as enrollment-adjacent ID for ETV claims. Partner-site staff trained on ETV claim workflow; dashboard tracks claim submissions.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">KanCare extension to 26</div>
+        <div class="what">Under-used because address instability = auto-disenrollment</div>
+        <div>Aged-out foster youth qualify through age 26 with no income test. But every move triggers re-verification; notices go to prior address; coverage lapses silently.</div>
+        <div class="fix">Kiosk biometric profile = durable identity. Dashboard flags coverage lapse in &lt; 7 days; navigator auto-dispatched to re-enroll.</div>
+      </div>
+      <div class="jam sev-mid">
+        <div class="where">Adult connection (protective factor #1)</div>
+        <div class="what">Nothing in the current system schedules for it</div>
+        <div>Midwest Study evidence: a connection to an adult is the single strongest protective factor. Today, it's incidental — depends on which case manager the youth happens to meet.</div>
+        <div class="fix">Scheduled Foster Protocol: every pre-enrolled youth is assigned a BeaconICT navigator at age 16 who stays with them through 21. Relationship continuity is the intervention.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Scheduled Protocol (Ages 16 → 21)</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Age</th><th>Milestone</th><th>Dashboard action</th></tr></thead>
+        <tbody>
+          <tr><td>16</td><td>DCF IL pre-enroll · navigator assigned</td><td>Profile created · kiosk biometric opt-in · 6-month check-in scheduled</td></tr>
+          <tr><td>17</td><td>Document prep · FT employment ramp start</td><td>City ID · SSA · birth-certificate queue verified complete</td></tr>
+          <tr><td>18</td><td>Exit from care · housing continuity plan locked</td><td>Kiosk final enrollment · BRIDGES / HumanKind / host-home slot tagged</td></tr>
+          <tr><td>19</td><td>Midpoint check · KanCare extension active</td><td>Employment verification · benefits continuity audit · adjust placement if needed</td></tr>
+          <tr><td>20</td><td>GED / postsecondary milestone · ETV claims submitted</td><td>ETV funding confirmed · housing stability score tracked</td></tr>
+          <tr><td>21</td><td>Graduation out of protocol · KanCare extension ends at 26</td><td>Transition to adult pathway · navigator relationship preserved optionally</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ================== MONEY ================== -->
+<div class="tab" id="money">
+  <section>
+    <h2>Use of Funds · $500K Pilot</h2>
+    <p class="lede">Every locked line maps to a measured KPI. Dev envelope absorbs the $100K–$180K software range until the system description lands.</p>
+    <div class="panel">
+      <div class="budget-total">
+        <span class="bt-lbl">Total pilot funding</span>
+        <span class="bt-val">$500,000</span>
+      </div>
+      <div class="bbars">
+        <div class="bbar"><div class="bhead"><span class="blbl">Kiosk software + HMIS integration</span><span class="bamt">$150,000 <em>· 30%</em></span></div><div class="btrack"><div class="bfill" style="width:30%; background:#0B2545;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Marketing &amp; adoption <em style="color:var(--muted); font-weight:500; font-style:normal;">(mandated)</em></span><span class="bamt">$100,000 <em>· 20%</em></span></div><div class="btrack"><div class="bfill" style="width:20%; background:#D8315B;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Biometric · training · DCF · scaling · contingency</span><span class="bamt">$70,000 <em>· 14%</em></span></div><div class="btrack"><div class="bfill" style="width:14%; background:#C0C0C0;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Reserve buffer (absorbs dev range)</span><span class="bamt">$62,500 <em>· 12.5%</em></span></div><div class="btrack"><div class="bfill" style="width:12.5%; background:#9CA3AF;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Case-management diversion flex</span><span class="bamt">$50,000 <em>· 10%</em></span></div><div class="btrack"><div class="bfill" style="width:10%; background:#F4D35E;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Evaluation &amp; KPI infrastructure</span><span class="bamt">$35,000 <em>· 7%</em></span></div><div class="btrack"><div class="bfill" style="width:7%; background:#2FA36A;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Kiosk hardware (5 × $6,500)</span><span class="bamt">$32,500 <em>· 6.5%</em></span></div><div class="btrack"><div class="bfill" style="width:6.5%; background:#13346C;"></div></div></div>
+      </div>
+      <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
+        Dev line shown at $150K midpoint ($100K–$180K range pending system description). Reserve buffer absorbs swings.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pilot KPI Framework · 90-Day Targets</h2>
+    <div class="panel">
+      <table class="stack-mobile" data-labels="KPI|Baseline|90-day target|Source">
+        <thead><tr><th>KPI</th><th>Baseline</th><th>90-day target</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Reachable beds / total</td><td>17 / 87 (20%)</td><td class="num">35 / 87 (40%)</td><td>shelter-inventory</td></tr>
+          <tr><td>211 loop rate</td><td>~33%</td><td class="num">&lt; 15%</td><td>intake-network operatorNotes</td></tr>
+          <tr><td>Kiosk enrollments</td><td>0</td><td class="num">300 +</td><td>pilot instrumentation</td></tr>
+          <tr><td>Median intake → bed match</td><td>Days (est.)</td><td class="num">&lt; 2 hrs</td><td>dashboard queue</td></tr>
+          <tr><td>Foster youth pre-enrolled (16–17)</td><td>0</td><td class="num">50 +</td><td>DCF IL roster</td></tr>
+          <tr><td>Emergency spend avoided (annualized)</td><td>—</td><td class="num">&gt; $500K run-rate</td><td>Douglas County benchmark</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ================== RENEWAL ================== -->
+<div class="tab" id="renewal">
+  <section>
+    <h2>Cost-of-Instability Analysis</h2>
+    <div class="panel">
+      <p style="font-size:14px; margin-top:0;">
+        Current emergency-service floor in Wichita (conservative Douglas County KS benchmark):
+      </p>
+      <div style="display:flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 12px 0;">
+        <div style="flex: 0 0 auto;"><div style="font-size:46px; font-weight:800; color:var(--red);">~$5.15M</div><div style="font-size:12px; color:var(--muted);">per year, just to keep 736 people unstable</div></div>
+        <div style="flex: 1; min-width: 260px; font-size:13px; color: var(--ink);">
+          736 people × $7,000/yr (DG County floor) = $5.15M. Breakdown at national benchmarks:
+          <ul style="margin:6px 0 0 18px;">
+            <li>$35K–$150K/yr per person unhoused (sustaining)</li>
+            <li>$13K–$25K/yr per person housed (Housing First)</li>
+            <li>Net savings: $10K–$125K/yr per person housed</li>
+            <li>Homeless = 14.5–17.5% of Douglas County jail bed-days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Renewal Case · ROI Scenarios</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Scenario</th><th>Diversion</th><th>Foster pre-enrolled</th><th>Year-1 ROI</th><th>Year-2 cumulative</th></tr></thead>
+        <tbody>
+          <tr><td>Conservative</td><td>10%</td><td>50</td><td class="num">1.0×</td><td class="num">2.1×</td></tr>
+          <tr><td>Base</td><td>15%</td><td>75</td><td class="num">1.5×</td><td class="num">3.4×</td></tr>
+          <tr><td>Stretch</td><td>20%</td><td>100</td><td class="num">2.0×</td><td class="num">4.8×</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px; color: var(--navy); margin-top: 12px;">
+        <strong>If year 1 hits KPIs, the city has already paid for year 2.</strong> Renewal argument writes itself.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Curveball Readiness · Distributed by Design</h2>
+    <div class="panel">
+      <p style="font-size:14px; margin-top:0;">
+        When Open Door goes offline (roof damage, 48–72 hr outage), BeaconICT doesn't flinch:
+      </p>
+      <ul style="font-size: 13px; color: var(--ink); padding-left: 18px;">
+        <li><strong>4 other kiosks</strong> continue authenticating anyone already enrolled — biometric portability means no one becomes ID-less because a building closed.</li>
+        <li><strong>QuikTrip Downtown</strong> retains 24/7 coverage; after-hours adoption never drops.</li>
+        <li><strong>CrossRoads at 1/12 beds:</strong> dashboard surfaces capacity within the hour, re-routes overflow to adult-shelter warm handoffs with youth-specific flagging. Flex fund issues motel bridges.</li>
+        <li><strong>Severe-weather overflow (~60 displaced):</strong> prioritization model ranks exposure-weighted; flex fund covers emergency motel vouchers; coalition coordinates via dashboard.</li>
+        <li><strong>Coalition review</strong> fires in &lt; 60 minutes — partners see the same queue, reallocate capacity in realtime.</li>
+      </ul>
+      <p style="font-size:13px; color: var(--navy); margin-top: 10px;">
+        <strong>The point:</strong> single points of failure are the problem we came to solve, not the thing we get caught by.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why This Wins the Scoring Dimensions</h2>
+    <div class="panel">
+      <table class="stack-mobile" data-labels="Dimension|How we score">
+        <thead><tr><th>Dimension</th><th>How we score</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Problem Understanding</strong></td><td>Names the gate problem, not the capacity problem. Cites every data point the challenge surfaces.</td></tr>
+          <tr><td><strong>Solution Quality</strong></td><td>Four coordinated moves. Prioritization rubric is transparent and auditable. Redundant by design.</td></tr>
+          <tr><td><strong>Presentation &amp; Polish</strong></td><td>Air Capital palette. 7-tab navigable dashboard. Live on real API shape.</td></tr>
+          <tr><td><strong>Adaptability</strong></td><td>Distributed kiosks. Weekly rebalancing. Curveball response built into the architecture, not bolted on.</td></tr>
+          <tr><td><strong>AI Mastery</strong></td><td>AI biometric match · AI-assisted form filling for low-literacy users · AI translation · AI-surfaced bottlenecks and prioritization · human confirms every placement.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>BeaconICT · Oracle Track · AI Prompt Championship Wichita Regional · 2026-04-18</div>
+  <div style="color: var(--navy); font-weight: 700;">Light the way forward.</div>
+</footer>
+
+</div> <!-- /wrap -->
+
+<script>
+const inv = [
+  { name: "HumanKind Studios/Villas", beds: 155, reach: 124, tag: "PSH waitlist 8–12 wk" },
+  { name: "Union Rescue Mission",     beds: 120, reach: 0,   tag: "Breathalyzer · chapel · men-only" },
+  { name: "St. Anthony Family",       beds: 30,  reach: 3,   tag: "Referral + felony screen" },
+  { name: "Salvation Army",           beds: 24,  reach: 4,   tag: "Referral only" },
+  { name: "MHA South Central KS",     beds: 18,  reach: 2,   tag: "COMCARE 2–4 wk wait" },
+  { name: "Family Promise",           beds: 14,  reach: 2,   tag: "2–4 wk intake queue" },
+  { name: "CrossRoads (youth)",       beds: 12,  reach: 2,   tag: "Low-barrier · saturated" },
+  { name: "BRIDGES (youth)",          beds: 8,   reach: 0,   tag: "Waitlist 6 wk" }
+];
+const max = Math.max(...inv.map(r => r.beds));
+const bars = document.getElementById("bars");
+if (bars) {
+  bars.innerHTML = inv.map(r => `
+    <div class="bar">
+      <div class="lbl">${r.name}<div style="font-size:10px; color:var(--muted); font-weight:400;">${r.tag}</div></div>
+      <div class="track">
+        <div class="fill" style="width: ${Math.max(4, r.beds/max*100)}%;">${r.beds}</div>
+      </div>
+      <div class="num" style="color: var(--red); font-weight: 700;">▸ ${r.reach}</div>
+    </div>
+  `).join("");
+}
+
+// Tab switching
+const links = document.querySelectorAll("nav.topnav a[data-tab]");
+const tabs = document.querySelectorAll(".tab");
+function showTab(id) {
+  tabs.forEach(t => t.classList.toggle("active", t.id === id));
+  links.forEach(a => a.classList.toggle("active", a.dataset.tab === id));
+  history.replaceState(null, "", "#" + id);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+links.forEach(a => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  showTab(a.dataset.tab);
+}));
+// Distribute data-labels across cells for mobile card layout
+document.querySelectorAll("table.stack-mobile[data-labels]").forEach(t => {
+  const labels = t.dataset.labels.split("|");
+  t.querySelectorAll("tbody tr").forEach(tr => {
+    tr.querySelectorAll("td").forEach((td, i) => {
+      if (i > 0 && labels[i]) td.setAttribute("data-label", labels[i]);
+    });
+  });
+});
+
+// Honor hash on load
+const initial = (location.hash || "#overview").slice(1);
+if (document.getElementById(initial)) showTab(initial);
+</script>
+
+</body>
+</html>

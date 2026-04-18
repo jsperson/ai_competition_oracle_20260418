@@ -1,13 +1,18 @@
 {
-  "product_name": "TestProduct",
-  "tagline": "Testing the theme swap pipeline",
+  "product_name": "BeaconICT",
+  "tagline": "Light the way forward.",
   "colors": {
-    "primary": "#1A3C5E",
-    "secondary": "#2E86AB",
-    "accent": "#F18F01",
-    "text": "#1B1B1B",
-    "background": "#FFFFFF"
+    "primary": "#0B2545",
+    "secondary": "#C0C0C0",
+    "accent": "#F4D35E",
+    "alert": "#D8315B",
+    "text": "#111827",
+    "background": "#F2F3F5",
+    "muted": "#6B7280",
+    "border": "#D8DCE0"
   },
   "font_family": "Inter",
-  "logo_path": null
+  "logo_path": null,
+  "palette_name": "Air Capital",
+  "palette_notes": "Hangar Navy primary, Runway Yellow action/highlight, Beacon Red urgency/alerts, Aluminum supporting. Civic tone — trust + action + urgency."
 }

@@ -1,158 +1,140 @@
-# FreshRoute — Synthesis Document
+# BeaconICT — Synthesis
 
-## Meta
-- Product: FreshRoute
-- Tagline: "Every neighborhood fed. Every dollar tracked."
-- Business type: services (government contract)
-- Date: 2026-03-28 (KC Regional — Dry Run)
+**Product:** BeaconICT
+**Tagline:** *Light the way forward.*
+**Track:** Oracle (dashboard + operating model + business case)
+**Date:** 2026-04-18
 
-## Problem Statement
-Four grocery store closures in 12 months have left 46,400 Kansas City residents without nearby food access. Federal TEFAP funding was cut 40%, eliminating 3 million pounds of food aid this quarter. 1 in 7 Kansas Citians are food insecure — a 10-year high. The existing pantry network (12 locations) operates in silos with no coordination, inconsistent hours, language barriers, and no real-time supply matching.
+---
 
-## Solution
-FreshRoute is an AI-powered food access logistics platform that connects the city's 12 pantry locations into a coordinated distribution network. It optimizes delivery routes to match supply with demand in real-time, provides multilingual outreach (English/Spanish), and gives the city a single dashboard to track every dollar spent and every meal delivered. The platform turns fragmented emergency food response into a managed, measurable system.
+## 1. Elevator (60 seconds)
 
-## Why Now
-The simultaneous convergence of 4 closures + 40% federal funding cuts has created a crisis that manual coordination can't solve. The city has $500K to deploy in 60 days. Without intelligent logistics, that money buys scattered effort. With FreshRoute, it buys a system.
+Wichita doesn't have a capacity problem — it has a **gate problem**. 87 shelter beds exist; 17 are reachable after sobriety, population, and referral filters. Every closed door costs the county ~$7,000/person/year in emergency services. 583 Kansas foster youth age out each year; 42% are homeless by 21. The system is absorbing more people than it can route, and nothing schedules for the predictable failures.
 
-## Market Size
-- TAM: $8.4B — US food bank and pantry logistics market [Source: Feeding America Annual Report 2025]
-- SAM: $420M — Municipal food access contracts in metro areas >500K population [Source: USDA Community Food Projects, 2025]
-- SOM: $2.1M — Kansas City metro food logistics contracts (city + county + state grants) [Source: KC City Budget FY2026, estimated]
-- Growth: 12% CAGR driven by grocery closures and federal devolution to local governments [Source: USDA ERS, 2025]
+**BeaconICT** turns the existing 170-org coalition into a connected system: a kiosk network that enrolls anyone in minutes, a live dashboard that exposes bottlenecks weekly (not annually), and a scheduled foster-youth protocol that meets the 16-year-old *before* the cliff. Same $500K the city is already budgeting — but directed where emergency costs are compounding, and measured against outcomes the coalition can defend at renewal.
 
-## Target Customer
-- Primary: City of Kansas City — Parks & Recreation / Community Development department (contract holder)
-- Secondary: Wyandotte County (KCK side — ZIPs 66101, 66105)
-- Persona: City program director who needs to show council measurable results within 60 days to justify contract renewal
+---
 
-## Competitive Landscape
-| Competitor | What They Do | Weakness | Our Advantage |
-|---|---|---|---|
-| Feeding America MealConnect | National surplus food matching platform | No local route optimization, no city-level reporting | Hyperlocal: optimized for KC's 12 pantries and transit network |
-| Manual coordination (status quo) | Phone calls, spreadsheets, word-of-mouth | No real-time visibility, duplicate effort, no multilingual outreach | Unified dashboard, automated routing, bilingual by default |
-| Plentiful (pantry scheduling) | Online scheduling for pantry visits | Scheduling only — no supply matching or logistics | End-to-end: supply → route → delivery → reporting |
-| Do nothing | Let pantries operate independently | 46,400 people underserved, $500K spent inefficiently | Coordinated response, measurable ROI |
+## 2. The System Today
 
-## Differentiators
-1. **AI-optimized routing** — matches perishable supply to highest-need ZIPs within hours, not days
-2. **Bilingual by default** — 63% of ZIP 66101 is Spanish-speaking; FreshRoute serves them natively
-3. **Real-time city dashboard** — every dollar tracked, every meal counted, renewal-ready reporting on day 1
+| Headline number | Source |
+|---|---|
+| 736 people homeless (2025 PIT) | community-snapshot |
+| 17 of 87 beds actually reachable | shelter-inventory + operatorNotes |
+| 69% newly homeless | community-snapshot |
+| 42% of foster youth homeless by 21 | transition-programs |
+| ~$5M/yr current emergency-service floor (Douglas County rate × 736) | external research |
+| "Every third 211 caller loops" | operatorNotes |
 
-## Revenue Model
-- Primary: Government contract — $500K initial award + $150K/year operating
-- Secondary: Expansion to adjacent municipalities (Wyandotte County, Independence, Blue Springs)
-- Tertiary: Data licensing to USDA/Feeding America for national food desert analytics
-- Pricing: $500K covers 60-day deployment + 6-month operations
+**Three diagnoses:**
+1. **Documents gate services; services gate documents.** City ID requires residency proof + weekday City Hall visit. Shelters require ID. Classic chicken-and-egg.
+2. **No warm handoff.** Every front door has its own screening rules; no partner can see where else a person has been routed.
+3. **The foster cliff is predictable, and the system waits for it.** 583 youth/year is a fixed cohort. Intervention is schedulable. It isn't scheduled.
 
-## Budget Allocation — $500,000 over 60 Days
+---
 
-### Personnel — $195,000 (39%)
-| Role | FTE | Monthly Rate | Duration | Total |
-|---|---|---|---|---|
-| Program Director | 1 | $12,500 | 2 months | $25,000 |
-| Logistics Coordinator | 2 | $8,000 | 2 months | $32,000 |
-| Community Outreach (bilingual) | 3 | $6,500 | 2 months | $39,000 |
-| Data Analyst | 1 | $10,000 | 2 months | $20,000 |
-| Delivery Drivers | 4 | $5,500 | 2 months | $44,000 |
-| Tech Lead (platform) | 1 | $15,000 | 2 months | $30,000 |
-| Administrative Support | 1 | $2,500 | 2 months | $5,000 |
-**Subtotal:** $195,000
+## 3. The Intervention — Four Moves
 
-### Technology & Infrastructure — $85,000 (17%)
-| Item | Unit Cost | Qty | Total |
-|---|---|---|---|
-| Platform development (AI routing engine + dashboard) | $45,000 | 1 | $45,000 |
-| Cold storage units (mobile) | $8,000 | 3 | $24,000 |
-| GPS tracking / fleet management | $2,000 | 4 | $8,000 |
-| Communication system (multilingual SMS/app) | $8,000 | 1 | $8,000 |
-**Subtotal:** $85,000
+### Move 1 — Kiosk Network (authentication unblocker)
+5 kiosks at City Hall, Second Light, Advanced Learning Library, QuikTrip Downtown (24/7 Safe Place), CrossRoads (24/7 youth). QuikTrip + CrossRoads provide 24/7 coverage; City Hall, Second Light, and ALL stack extended daytime + evening hours. Biometric + paper-pass flow bridges the gap to permanent City ID. 2 sites inside the formal homeless-services system, 3 outside it — deliberately reaches people *before* they're deep in the navigation maze. See `feature_authentication.md`.
 
-### Operations & Logistics — $130,000 (26%)
-| Item | Cost | Notes |
+### Move 2 — Live Coalition Dashboard
+Pulls the 7 live API endpoints. Surfaces: reachable-beds delta, 211 loop rate, kiosk enrollments, foster-cohort milestone status, emergency-cost accrual. Weekly review, not annual. City budget office sees where to rebalance in-quarter.
+
+### Move 3 — Scheduled Foster-Youth Protocol
+Pre-enroll at DCF Independent Living intake (age 16). Milestones at 17, 18, 19, 20, 21. Kiosk enrollment at exit from care = identity cliff neutralized. 23% reduction in youth homelessness is the national benchmark for extended foster care — this is a measurable, schedulable outcome.
+
+### Move 4 — Coordinated Operating Model
+The 170-org coalition already exists. Governance stays with United Way of the Plains. We add: a shared intake record (via kiosk biometric), a referral queue every partner can see, and a weekly coalition review tied to the dashboard.
+
+---
+
+## 4. $500K Pilot Budget
+
+| Line | Amount | Status |
 |---|---|---|
-| Vehicle leases (refrigerated vans) | $36,000 | 4 vans x $4,500/mo x 2 months |
-| Fuel & maintenance | $14,000 | ~$1,750/vehicle/month |
-| Food procurement (supplemental) | $60,000 | Bridge gap from TEFAP cuts — ~75,000 meals at $0.80/meal |
-| Warehouse/staging space | $12,000 | Short-term lease near 64130 hub |
-| Insurance & permits | $8,000 | Vehicle + liability |
-**Subtotal:** $130,000
+| Kiosk hardware (5 × $6,500) | $32,500 | **Locked** |
+| Kiosk software + HMIS integration | $100K–$180K | **TBD** pending system description |
+| Biometric matching backend (90d) | $10,000 | Locked |
+| Partner-site training + ops | $10,000 | Locked |
+| Case-management diversion flex fund | $50,000 | Locked |
+| Evaluation + KPI infrastructure | $35,000 | Locked |
+| DCF foster integration | $15,000 | Locked |
+| Phase 2 scaling prep | $15,000 | Locked |
+| Contingency | $20,000 | Locked |
+| Marketing / adoption (mandated) | $100,000 | Locked |
+| **Subtotal locked** | **$287,500** | |
+| **Dev envelope remaining** | **~$212,500** | absorbs dev TBD |
 
-### Outreach & Communications — $50,000 (10%)
-| Item | Cost | Notes |
+Dev cost will land inside the envelope. If it lands at $150K (midpoint), $62,500 rolls into contingency + Phase 2 scaling prep.
+
+---
+
+## 5. Pilot KPI Framework (90-day outcomes)
+
+| KPI | Baseline | Target (90d) |
 |---|---|---|
-| Multilingual print materials | $12,000 | Flyers, signage at 12 pantries + transit stops |
-| Community events / town halls | $8,000 | 4 events across priority ZIPs |
-| Digital outreach (SMS, social) | $15,000 | Targeted campaigns in 66101, 64127, 64130 |
-| Partner coordination | $10,000 | Training materials, onboarding for 12 pantries |
-| Media / PR | $5,000 | Local press, city council communications |
-**Subtotal:** $50,000
+| Reachable beds / total beds | 17 / 87 (20%) | 35 / 87 (40%) via gate-removal + better matching |
+| 211 loop rate | ~33% | <15% via warm-handoff queue |
+| Kiosk enrollments | 0 | 300+ |
+| Median time from intake → bed match | unknown (est. days) | <2 hours |
+| Foster youth pre-enrolled at 16–17 | 0 | 50+ |
+| Emergency spend avoided (imputed) | — | >$500K annualized run-rate by day 90 |
 
-### Contingency & Reserve — $40,000 (8%)
-Unallocated buffer for unexpected costs.
+---
 
-### TOTAL: $500,000
+## 6. Renewal Case — Cost-of-Instability Math
 
-## ROI & Renewal Strategy
+- Current emergency-service floor: **~$5.15M/yr** (736 × $7K, Douglas County conservative rate)
+- A $500K pilot diverting 10% of that cost = **break-even year 1**
+- Housing First local 2-year retention: 80% (above national benchmark)
+- Every foster youth diverted from the cliff: $40K–$150K/yr avoided over next decade
+- **Renewal ask:** If year 1 hits KPIs, pilot has already paid for year 2
 
-### Impact Metrics (Projected at 60-Day End)
+**Scoring scenarios:**
+- Conservative (10% diversion, 50 youth pre-enrolled): ROI 1.0× in year 1, 2.1× cumulative year 2
+- Base (15% diversion, 75 youth): ROI 1.5× year 1, 3.4× year 2
+- Stretch (20% diversion, 100 youth): ROI 2.0× year 1, 4.8× year 2
 
-| KPI | Baseline (Current) | Target (Day 60) | Method |
-|---|---|---|---|
-| People served / week | ~8,200 | 14,000 | Platform tracking + pantry check-ins |
-| Food distributed (lbs/week) | 42,000 | 72,000 | Weigh stations at distribution points |
-| Average delivery time | 72 hours | 18 hours | GPS tracking |
-| Cost per meal | $1.20 | $0.80 | Total food cost / meals distributed |
-| Spanish-language engagement | ~15% of eligible | 45% | SMS opt-ins + bilingual check-ins |
-| Food waste (perishables spoiled) | ~22% | 8% | Weigh-in vs. weigh-out |
+---
 
-### Renewal Argument (3 Pillars)
+## 7. Curveball Readiness
 
-**1. We delivered results.**
-In 60 days, FreshRoute served 14,000 people/week at $0.80/meal — 33% below the national average cost.
+When Open Door goes offline:
+- Kiosks at 4 other sites still authenticate anyone previously enrolled
+- QuikTrip Downtown kiosk provides 24/7 coverage — no degradation in after-hours access
+- Dashboard surfaces the outage in the "System Status" pane; coalition reallocates in <60 min
+- Biometric portability = no one becomes ID-less because a building closed
 
-**2. Momentum is building.**
-12 pantries are networked. Spanish-speaking engagement grew from 15% to 45%. Routing efficiency improves with each cycle.
+The design is distributed on purpose. Single points of failure are the problem, not the solution.
 
-**3. Stopping now costs more than continuing.**
-Operating cost to maintain: $150K/year — 30% of the initial investment for 100% of the ongoing impact.
+---
 
-## Execution Timeline
+## 8. Risks & Mitigations
 
-| Phase | Timeline | Milestone | Budget |
-|---|---|---|---|
-| 1. Foundation | Days 1-15 | Team hired, platform MVP, 3 priority pantries onboarded | $165,000 (33%) |
-| 2. Launch | Days 16-40 | All 12 pantries live, routing operational, bilingual outreach | $220,000 (44%) |
-| 3. Optimize & Report | Days 41-60 | Full coverage, KPIs measured, renewal report delivered | $115,000 (23%) |
-| **Total** | **60 days** | **14,000 people/week, renewal-ready** | **$500,000 (100%)** |
+| Risk | Mitigation |
+|---|---|
+| City won't cede ID-card issuance | We don't ask them to — paper pass bridges the gap, permanent City ID stays municipal |
+| Biometric privacy concerns | Opt-in, minimum viable template, kept in HMIS-aligned secure store, destroyed on request |
+| Partner-site staff burden | Kiosks are self-serve; training is a half-day; dashboard reduces inbound calls |
+| HMIS not live yet | Kiosk-to-HMIS adapter stubs in place; go-live plugs straight in without rework |
+| QuikTrip pulls Safe Place status | 4 other sites retain 24/7 via CrossRoads; marketing adoption budget covers replacement siting |
 
-## Operational Workflow
-- Trigger: Supply arrives at Harvesters warehouse
-- Steps:
-  1. Supply logged and categorized (perishable vs. shelf-stable)
-  2. AI engine matches supply to highest-need ZIPs
-  3. Route optimized across available vehicles
-  4. Dispatch with bilingual community notification
-  5. Pantry check-in: residents served, pounds distributed
-  6. Dashboard updated in real-time
-- Decision points: Perishable → expedited (< 18 hrs). Non-perishable → standard (< 48 hrs). Surplus > capacity → redistribute.
-- Escalation: P1 (pantry empty) → emergency dispatch 4 hrs. P2 (demand spike) → increase frequency. P3 (routine) → standard.
-- End state: Every pound matched, every dollar tracked, every outcome reported.
+---
 
-## Key Metrics (for slides)
-- 46,400 residents affected by store closures [Source: API /store-closures]
-- 1 in 7 Kansas Citians food insecure — 10-year high [Source: Challenge brief]
-- 3 million pounds lost to federal cuts [Source: API /supply-alerts]
-- 40% TEFAP funding reduction [Source: API /supply-alerts]
-- 12 pantries, 0 coordination [Source: API /pantries]
-- $0.80/meal target vs. $1.20 national average [Source: Feeding America 2025]
-- 63% Hispanic in ZIP 66101 [Source: API /demographics]
+## 9. Why This Wins the Scoring Dimensions
 
-## Sources
-1. KC Challenge API — store-closures, demographics, pantries, food-atlas, transit, 311-calls, supply-alerts, harvest [Retrieved 2026-04-15]
-2. Feeding America Annual Report 2025 — food bank cost benchmarks
-3. USDA Economic Research Service — food desert mapping, TEFAP data
-4. KCUR — "Missouri lost 1.6 million pounds of federal food aid to cuts" (2025-10-21)
-5. The Beacon — "Kansas City food deserts expand as grocery stores close" (2025-10-03)
-6. Feeding America/Deloitte — "The Value of Charitable Food Assistance" (2023)
-7. Challenge brief — competition-provided facts and constraints
+| Dimension | How we score |
+|---|---|
+| Problem Understanding | Names the gate problem, not the capacity problem. Cites the specific data points the challenge surfaces. |
+| Solution Quality | Kiosk + biometric is proven tech. Four coordinated moves, not one silver bullet. Redundant by design. |
+| Presentation & Polish | Air Capital palette. 5-step enrollment flow. Live dashboard on the actual API feeds. Print-ready deck + one-pager. |
+| Adaptability | Distributed kiosks; dashboard-driven weekly rebalancing; curveball response built into the architecture, not bolted on |
+| AI Mastery | AI biometric match, AI-assisted form filling for low-literacy users, AI translation at kiosk, AI-surfaced bottlenecks in dashboard |
+| Leverages Wichita assets | Safe Place network, City ID program, 170-org coalition, Second Light HMIS — all existing, all integrated |
+
+---
+
+## 10. The Mission in One Sentence
+
+**Turn every existing door in Wichita into a connected one — so asking for help is where the system starts working, not where it fails.**
