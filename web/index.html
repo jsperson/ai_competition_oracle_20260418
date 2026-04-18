@@ -418,6 +418,7 @@
     <div class="stripe"></div>
     <div class="meta-row">
       <span class="chip">$500K · 90-day pilot</span>
+      <span class="chip">$400K operating · $100K marketing</span>
       <span class="chip">170-org coalition</span>
       <span class="chip">Renewal-ready evidence package</span>
       <span class="chip">Live data · 2026-04-18 09:00 CT</span>
@@ -444,11 +445,11 @@
   <section>
     <h2>Headline Numbers</h2>
     <div class="kpis">
-      <div class="kpi"><div class="label">Homeless (2025 PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY</div></div>
+      <div class="kpi win"><div class="label">Days to housing (Wichita)</div><div class="value">45</div><div class="sub">vs. 176 national · target &lt; 30</div></div>
+      <div class="kpi"><div class="label">Homeless (2025 PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY · 2,252 first-time/yr</div></div>
       <div class="kpi alert"><div class="label">Reachable beds</div><div class="value">17 / 87</div><div class="sub">80% gated</div></div>
-      <div class="kpi"><div class="label">Newly homeless</div><div class="value">69%</div><div class="sub">System absorbing faster than it routes</div></div>
+      <div class="kpi alert"><div class="label">211 loop rate</div><div class="value">~33%</div><div class="sub">Every 3rd caller never lands</div></div>
       <div class="kpi alert"><div class="label">Foster cliff at 21</div><div class="value">42%</div><div class="sub">583 KS youth age out annually</div></div>
-      <div class="kpi win"><div class="label">Days to housing (Wichita)</div><div class="value">45</div><div class="sub">vs. 176 national</div></div>
       <div class="kpi win"><div class="label">2-yr permanent retention</div><div class="value">80%</div><div class="sub">Above national benchmark</div></div>
     </div>
   </section>
@@ -457,10 +458,10 @@
     <div class="panel">
       <h3 style="font-size:18px;">The Pitch</h3>
       <p style="margin:0; font-size:14px;">
-        Wichita doesn't have a capacity problem — it has a <strong>gate problem</strong>. 87 shelter beds exist; 17 are reachable after sobriety, population, and referral filters. Every closed door costs Sedgwick County ~$7,000/person/year in emergency services. 583 Kansas foster youth age out each year; 42% are homeless by 21 — a predictable cohort the system waits for instead of meeting.
+        Wichita is already <strong>4× faster than the country</strong> at housing people — 45-day median vs. 176 national. The failure isn't pace. It's <strong>handoffs</strong>: 211 refers to Open Door, Open Door refers to Second Light, Second Light refers to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are homeless by 21 because the identity-and-benefits handoff at the foster cliff has no closed loop either.
       </p>
       <p style="margin:10px 0 0; font-size:14px;">
-        <strong>BeaconICT</strong> turns the existing 170-org coalition into a connected system: a 5-kiosk network that enrolls anyone in minutes, a live dashboard that exposes bottlenecks weekly, a scheduled foster-youth protocol, and a prioritization model that ranks the queue by vulnerability — not by who called loudest. Same $500K the city is already budgeting. New math on what it buys.
+        <strong>BeaconICT</strong> closes the loop. Phone-first public intake at <code style="font-size:13px; background:#EEF0F3; padding:2px 6px; border-radius:4px;">/start</code> feeds a rules-based fit engine; every handoff is logged <em>pending → accepted → completed → declined (reason) → rerouted</em>; incident mode re-ranks in real time when the system strains. The Oracle track proves it's worth funding — and keeps the access layer equitable via a <strong>5-kiosk network</strong> for people without phones. Same $500K the city is already budgeting. New math on what it buys.
       </p>
     </div>
   </section>
@@ -470,7 +471,7 @@
 <div class="tab" id="bottlenecks">
   <section>
     <h2>Transition Bottleneck Dashboard</h2>
-    <p class="lede">Where the system jams today — pulled from the live intake, shelter, and stabilization-docs API. Each bottleneck is named, sized, and paired with the BeaconICT response that relieves it.</p>
+    <p class="lede">Where the system jams today — pulled from the live intake, shelter, and stabilization-docs APIs. Most of these jams are <strong>handoff failures in disguise</strong>: the bed exists but the gate blocks the referral, the referral succeeds but the decline is never logged, the decline is re-routed but the next step never closes. Each bottleneck below is named, sized, and paired with the BeaconICT response that closes its loop.</p>
   </section>
 
   <section>
@@ -490,7 +491,7 @@
         <div class="where">Union Rescue Mission · shelter-001</div>
         <div class="what">Breathalyzer + chapel attendance filter out ~⅓ of intakes</div>
         <div>120 beds on paper, 0 reachable for anyone with active substance use — the largest single shelter in the system shows "available" but refuses on entry.</div>
-        <div class="fix">Kiosk-pre-screened warm handoff to HumanKind PSH queue (Housing First, no sobriety condition) + flex fund motel bridge.</div>
+        <div class="fix">Fit engine routes around sobriety gates to HumanKind PSH (Housing First, no sobriety condition); decline reason logged, case re-queued, flex fund motel bridge covers the gap.</div>
       </div>
       <div class="jam sev-hi">
         <div class="where">HumanKind Studios / Villas · shelter-009</div>
@@ -502,13 +503,13 @@
         <div class="where">Mental Health Association · shelter-010</div>
         <div class="what">COMCARE clinical assessment adds 2–4 weeks to any intake</div>
         <div>Used as an "anywhere that will take them" referral for visibly-in-crisis people; creates a steady stream of declined referrals that re-enter the 211 loop.</div>
-        <div class="fix">Dashboard routes correctly scoped referrals only; mis-targeted cases flagged and re-queued.</div>
+        <div class="fix">Fit engine routes only correctly-scoped referrals; mis-targeted cases flagged with decline reason and re-queued automatically.</div>
       </div>
       <div class="jam sev-hi">
         <div class="where">211 Kansas hotline · intake-001</div>
         <div class="what">~⅓ of callers end up in a loop — no live warm handoff</div>
         <div>Phone-based VI-SPDAT screens; downstream beds/case managers unavailable after hours; no shared queue, no retention of prior context between calls.</div>
-        <div class="fix">Shared referral queue every partner can see. Kiosk-biometric identity = a caller's prior screens are recognized, not re-run.</div>
+        <div class="fix">Closed-loop handoff queue every partner can see. Case code + PIN (or biometric) means prior screens are recognized — never re-run.</div>
       </div>
       <div class="jam sev-mid">
         <div class="where">Wichita City ID · doc-001</div>
@@ -520,19 +521,19 @@
         <div class="where">KanCare enrollment · doc-005</div>
         <div class="what">21-day processing + auto-disenrollment on every address change</div>
         <div>Address instability is the leading cause of coverage loss — and unhoused people move often. Notices go to the prior address. Care lapses.</div>
-        <div class="fix">Kiosk record becomes the durable "address" — all downstream benefits reference biometric-linked profile, not a physical mail destination.</div>
+        <div class="fix">BeaconICT case record becomes the durable identity — downstream benefits reference the case profile (phone recovery or biometric), not a physical mail destination. Blocker task auto-fires when coverage lapse risk spikes.</div>
       </div>
       <div class="jam sev-mid">
         <div class="where">Family Promise intake · intake-006</div>
         <div class="what">2–4 week screening queue for families in crisis</div>
         <div>Phone-only screening, weekday hours, employment-readiness gate. Functionally blocked for families losing tenancy this week.</div>
-        <div class="fix">Kiosk intake captures case same-day; flex fund diversion covers emergency rent/utility while screening completes.</div>
+        <div class="fix">Phone or kiosk intake captures case same-day; fit engine flags Family Promise as queued (not blocked); flex fund diversion covers emergency rent/utility while screening completes.</div>
       </div>
       <div class="jam sev-lo">
         <div class="where">Open Door · intake-003 / shelter-002</div>
         <div class="what">Highest-volume daytime hub — no overnight capacity</div>
         <div>80–120 daily contacts. Anyone arriving after 4 PM is re-routed; recurring failure point. <strong>Known curveball risk.</strong></div>
-        <div class="fix">Kiosks at QuikTrip 24/7 + CrossRoads 24/7 absorb overflow. Enrolled people authenticate anywhere. Open Door offline is no longer an outage.</div>
+        <div class="fix">Incident mode fires automatically; QuikTrip 24/7 + CrossRoads 24/7 kiosks absorb overflow; fit engine deprioritizes Open Door live. Open Door offline is no longer an outage.</div>
       </div>
     </div>
   </section>
@@ -544,15 +545,16 @@
     <h2>The Intervention · Four Moves</h2>
     <p class="lede">One coordinated system, not four silver bullets. Every move is instrumented, measured, and visible to the whole coalition.</p>
     <div class="moves">
-      <div class="move"><div class="num">1</div><h3>Kiosk Network</h3><p>5 kiosks: City Hall · Second Light · Advanced Learning Library · QuikTrip Downtown (24/7 Safe Place) · CrossRoads (24/7 youth). Biometric + paper-pass bridges the City ID gap — permanent ID stays municipal.</p></div>
-      <div class="move"><div class="num">2</div><h3>Live Coalition Dashboard</h3><p>Pulls 7 live API endpoints. Surfaces reachable-beds delta, 211 loop rate, kiosk enrollments, foster milestones, emergency-cost accrual. Weekly rebalancing in-quarter, not annual hindsight.</p></div>
-      <div class="move"><div class="num">3</div><h3>Scheduled Foster Protocol</h3><p>Pre-enroll at DCF Independent Living at age 16. Milestones at 17, 18, 19, 20, 21. Kiosk enrollment at exit-from-care neutralizes the identity cliff before it happens.</p></div>
-      <div class="move"><div class="num">4</div><h3>Coordinated Operating Model</h3><p>Governance stays with United Way Coalition. BeaconICT adds a shared intake record, a referral queue every partner can see, and a weekly coalition review tied to the dashboard.</p></div>
+      <div class="move"><div class="num">1</div><h3>BeaconICT Coordination Platform</h3><p>Phone-first public intake at <code>/start</code> — 6 questions, no account, case code + PIN for recovery. Rules-based fit engine ranks providers on eligibility, hours, barriers, capacity, and system stress. Closed-loop handoffs make every decline auditable. Native EN + ES.</p></div>
+      <div class="move"><div class="num">2</div><h3>Kiosk Access Layer</h3><p>5 kiosks cover the <strong>phone-less</strong>: same intake, same fit engine, same case record — just a different front door. Biometric + paper-pass bridges the City ID gap. Without this layer, equity is gated by device ownership.</p></div>
+      <div class="move"><div class="num">3</div><h3>Scheduled Foster Protocol</h3><p>Pre-enroll at DCF Independent Living at age 16. Milestones at 17, 18, 19, 20, 21. Blocker tasks auto-generate (ID, KanCare, BRIDGES); identity cliff neutralized before it happens; navigator relationship preserved through 21.</p></div>
+      <div class="move"><div class="num">4</div><h3>Coordinated Operating Model</h3><p>Governance stays with United Way Coalition. BeaconICT adds a shared intake record, a triage queue every partner can see, auditable decline reasons, and a weekly coalition review tied to this live dashboard.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Pilot Kiosk Roster · 5 Sites</h2>
+    <h2>Kiosk Access Layer · 5 Sites</h2>
+    <p class="lede">The phone-first platform is the primary channel. These 5 kiosks are the equity backstop — for people without phones, without data, or without a charged device. Same intake, same fit engine, same case record.</p>
     <div class="sites">
       <div class="site"><div class="idx">#1</div><div class="name">City Hall</div><div class="role">ID workflow anchor — closes the loop on permanent Wichita City ID</div><span class="hrs">M–F 8–5</span></div>
       <div class="site"><div class="idx">#2</div><div class="name">Second Light</div><div class="role">HMIS integration · biggest data-leverage site</div><span class="hrs">M–F 9–5</span></div>
@@ -566,18 +568,36 @@
   </section>
 
   <section>
-    <h2>Enrollment Flow · Minutes, Not Weeks</h2>
-    <div class="panel">
+    <h2>Two Front Doors · One Case Record</h2>
+    <p class="lede">Same intake, same fit engine, same closed-loop handoff queue. The access path adapts to the person — the system doesn't care which door they used.</p>
+
+    <div class="panel" style="margin-bottom: 14px;">
+      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--navy); color:white; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">A</span> Phone Path · Primary Channel</h3>
       <div class="flow">
-        <div class="step"><div class="n">Step 1</div><div class="t">Approach Kiosk</div>City Hall · Safe Place · Library · homeless service center</div>
+        <div class="step"><div class="n">Step 1</div><div class="t">Open <code>/start</code></div>On any phone — no app, no account</div>
         <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 2</div><div class="t">City ID Form</div>Standard City of Wichita application, via kiosk UI</div>
+        <div class="step"><div class="n">Step 2</div><div class="t">6 Questions</div>Who needs help · urgent need · barriers · follow-up</div>
         <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 3</div><div class="t">Biometric</div>Fingerprint · low-cost · hygienic</div>
+        <div class="step"><div class="n">Step 3</div><div class="t">Code + PIN</div>Durable case identity · recoverable from any device</div>
         <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 4</div><div class="t">Paper Pass</div>Thermal receipt · same-day shelter access</div>
+        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Ranked recommendation · plain-language "why"</div>
         <div class="arrow">→</div>
-        <div class="step"><div class="n">Step 5</div><div class="t">Authenticate Anywhere</div>Biometric · pass · or City ID — three redundant methods</div>
+        <div class="step"><div class="n">Step 5</div><div class="t">Handoff</div>Logged · tracked · auditable to completion</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--red); color:white; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">B</span> Kiosk Path · Phone-Less Equity Layer</h3>
+      <div class="flow">
+        <div class="step"><div class="n">Step 1</div><div class="t">Approach Kiosk</div>City Hall · Second Light · ALL · QuikTrip · CrossRoads</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 2</div><div class="t">Same Intake</div>Same 6 questions · EN/ES · assisted form fill</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 3</div><div class="t">Biometric + Pass</div>Fingerprint + thermal paper pass · same-day access</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 4</div><div class="t">Fit Engine</div>Same ranking · printed take-away with next steps</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">Step 5</div><div class="t">Authenticate Anywhere</div>Biometric · pass · code + PIN — three redundant methods</div>
       </div>
     </div>
   </section>
@@ -587,7 +607,7 @@
 <div class="tab" id="prioritization">
   <section>
     <h2>Prioritization Model</h2>
-    <p class="lede">When reachable beds are fewer than people waiting, the question isn't <em>can we house everyone</em> — it's <em>who goes next, and why</em>. BeaconICT ranks the queue on six factors every partner can see and audit. AI surfaces the top candidates; a human case manager confirms every placement.</p>
+    <p class="lede">The platform's fit engine ranks <em>which provider</em> is the best match for a given person. This prioritization model handles the harder question: when reachable beds are fewer than people waiting, <em>which person goes first, and why</em>. Six transparent factors every partner can see and audit. AI surfaces the top candidates; a human case manager confirms every placement.</p>
   </section>
 
   <section>
@@ -686,7 +706,7 @@
         <div class="where">DCF → 18th birthday</div>
         <div class="what">Exit from care without durable documents</div>
         <div>DCF is supposed to hand aged-out youth a certified birth certificate. Field data: happens inconsistently. Many youth exit with zero primary documents.</div>
-        <div class="fix">Pre-enroll at DCF Independent Living at age 16. Kiosk biometric + permanent record before 18th birthday. Document queue auto-kicked off.</div>
+        <div class="fix">Pre-enroll at DCF Independent Living at age 16 — phone or kiosk. BeaconICT case record established before 18th birthday; blocker tasks auto-generate the document queue.</div>
       </div>
       <div class="jam sev-hi">
         <div class="where">CrossRoads full → adult shelter</div>
@@ -743,14 +763,14 @@
 <div class="tab" id="money">
   <section>
     <h2>Use of Funds · $500K Pilot</h2>
-    <p class="lede">Every locked line maps to a measured KPI. Dev envelope absorbs the $100K–$180K software range until the system description lands.</p>
+    <p class="lede">$100K marketing is mandated; $400K is the operating envelope Oracle allocates. Every locked line maps to a measured KPI. The coordination platform itself is the Architect team's build — our dev line funds <strong>kiosk software + HMIS integration + kiosk↔platform adapter</strong>.</p>
     <div class="panel">
       <div class="budget-total">
         <span class="bt-lbl">Total pilot funding</span>
         <span class="bt-val">$500,000</span>
       </div>
       <div class="bbars">
-        <div class="bbar"><div class="bhead"><span class="blbl">Kiosk software + HMIS integration</span><span class="bamt">$150,000 <em>· 30%</em></span></div><div class="btrack"><div class="bfill" style="width:30%; background:#0B2545;"></div></div></div>
+        <div class="bbar"><div class="bhead"><span class="blbl">Kiosk software · HMIS integration · platform adapter</span><span class="bamt">$150,000 <em>· 30%</em></span></div><div class="btrack"><div class="bfill" style="width:30%; background:#0B2545;"></div></div></div>
         <div class="bbar"><div class="bhead"><span class="blbl">Marketing &amp; adoption <em style="color:var(--muted); font-weight:500; font-style:normal;">(mandated)</em></span><span class="bamt">$100,000 <em>· 20%</em></span></div><div class="btrack"><div class="bfill" style="width:20%; background:#D8315B;"></div></div></div>
         <div class="bbar"><div class="bhead"><span class="blbl">Biometric · training · DCF · scaling · contingency</span><span class="bamt">$70,000 <em>· 14%</em></span></div><div class="btrack"><div class="bfill" style="width:14%; background:#C0C0C0;"></div></div></div>
         <div class="bbar"><div class="bhead"><span class="blbl">Reserve buffer (absorbs dev range)</span><span class="bamt">$62,500 <em>· 12.5%</em></span></div><div class="btrack"><div class="bfill" style="width:12.5%; background:#9CA3AF;"></div></div></div>
@@ -759,7 +779,7 @@
         <div class="bbar"><div class="bhead"><span class="blbl">Kiosk hardware (5 × $6,500)</span><span class="bamt">$32,500 <em>· 6.5%</em></span></div><div class="btrack"><div class="bfill" style="width:6.5%; background:#13346C;"></div></div></div>
       </div>
       <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
-        Dev line shown at $150K midpoint ($100K–$180K range pending system description). Reserve buffer absorbs swings.
+        Dev line shown at $150K midpoint ($100K–$180K range). Reserve buffer absorbs swings. $100K marketing is mandated &amp; flows through the Muse track.
       </p>
     </div>
   </section>
@@ -770,10 +790,13 @@
       <table class="stack-mobile" data-labels="KPI|Baseline|90-day target|Source">
         <thead><tr><th>KPI</th><th>Baseline</th><th>90-day target</th><th>Source</th></tr></thead>
         <tbody>
+          <tr><td><strong>Median time-to-housing</strong></td><td>45 days</td><td class="num">&lt; 30 days</td><td>system-description · headline metric</td></tr>
+          <tr><td>Handoff completion rate</td><td>Untracked</td><td class="num">&gt; 80%</td><td>platform closed-loop data (new)</td></tr>
           <tr><td>Reachable beds / total</td><td>17 / 87 (20%)</td><td class="num">35 / 87 (40%)</td><td>shelter-inventory</td></tr>
           <tr><td>211 loop rate</td><td>~33%</td><td class="num">&lt; 15%</td><td>intake-network operatorNotes</td></tr>
-          <tr><td>Kiosk enrollments</td><td>0</td><td class="num">300 +</td><td>pilot instrumentation</td></tr>
-          <tr><td>Median intake → bed match</td><td>Days (est.)</td><td class="num">&lt; 2 hrs</td><td>dashboard queue</td></tr>
+          <tr><td>Platform intakes (phone-first)</td><td>0</td><td class="num">1,500 +</td><td>Architect platform</td></tr>
+          <tr><td>Kiosk enrollments (phone-less)</td><td>0</td><td class="num">300 +</td><td>pilot instrumentation</td></tr>
+          <tr><td>Median intake → bed match</td><td>Days (est.)</td><td class="num">&lt; 2 hrs</td><td>triage queue</td></tr>
           <tr><td>Foster youth pre-enrolled (16–17)</td><td>0</td><td class="num">50 +</td><td>DCF IL roster</td></tr>
           <tr><td>Emergency spend avoided (annualized)</td><td>—</td><td class="num">&gt; $500K run-rate</td><td>Douglas County benchmark</td></tr>
         </tbody>
@@ -826,17 +849,18 @@
     <h2>Curveball Readiness · Distributed by Design</h2>
     <div class="panel">
       <p style="font-size:14px; margin-top:0;">
-        When Open Door goes offline (roof damage, 48–72 hr outage), BeaconICT doesn't flinch:
+        When the system shifts from <code>normal</code> → <code>strained</code> → <code>critical</code>, the platform raises <code>currentMode = "incident"</code> and the fit engine re-ranks automatically. Oracle dashboard reads the same <code>system-status</code> feed. When Open Door goes offline, BeaconICT doesn't flinch:
       </p>
       <ul style="font-size: 13px; color: var(--ink); padding-left: 18px;">
+        <li><strong>Phone path:</strong> <code>/start</code> keeps running; fit engine deprioritizes Open Door; overflow routes (Union Rescue, Family Promise, weather shelters) surface automatically.</li>
         <li><strong>4 other kiosks</strong> continue authenticating anyone already enrolled — biometric portability means no one becomes ID-less because a building closed.</li>
         <li><strong>QuikTrip Downtown</strong> retains 24/7 coverage; after-hours adoption never drops.</li>
         <li><strong>CrossRoads at 1/12 beds:</strong> dashboard surfaces capacity within the hour, re-routes overflow to adult-shelter warm handoffs with youth-specific flagging. Flex fund issues motel bridges.</li>
         <li><strong>Severe-weather overflow (~60 displaced):</strong> prioritization model ranks exposure-weighted; flex fund covers emergency motel vouchers; coalition coordinates via dashboard.</li>
-        <li><strong>Coalition review</strong> fires in &lt; 60 minutes — partners see the same queue, reallocate capacity in realtime.</li>
+        <li><strong>Incident-mode coalition review</strong> fires in &lt; 60 minutes — partners see the same triage queue, reallocate capacity in realtime.</li>
       </ul>
       <p style="font-size:13px; color: var(--navy); margin-top: 10px;">
-        <strong>The point:</strong> single points of failure are the problem we came to solve, not the thing we get caught by.
+        <strong>The point:</strong> device-resilience on top of facility-resilience. Single points of failure are the problem we came to solve, not the thing we get caught by.
       </p>
     </div>
   </section>
@@ -847,11 +871,11 @@
       <table class="stack-mobile" data-labels="Dimension|How we score">
         <thead><tr><th>Dimension</th><th>How we score</th></tr></thead>
         <tbody>
-          <tr><td><strong>Problem Understanding</strong></td><td>Names the gate problem, not the capacity problem. Cites every data point the challenge surfaces.</td></tr>
-          <tr><td><strong>Solution Quality</strong></td><td>Four coordinated moves. Prioritization rubric is transparent and auditable. Redundant by design.</td></tr>
-          <tr><td><strong>Presentation &amp; Polish</strong></td><td>Air Capital palette. 7-tab navigable dashboard. Live on real API shape.</td></tr>
-          <tr><td><strong>Adaptability</strong></td><td>Distributed kiosks. Weekly rebalancing. Curveball response built into the architecture, not bolted on.</td></tr>
-          <tr><td><strong>AI Mastery</strong></td><td>AI biometric match · AI-assisted form filling for low-literacy users · AI translation · AI-surfaced bottlenecks and prioritization · human confirms every placement.</td></tr>
+          <tr><td><strong>Problem Understanding</strong></td><td>Names <strong>handoff failure</strong> as the bottleneck, not capacity. Quotes Wichita's 45-day pace as proof the fix is specific. Cites every data point the challenge surfaces.</td></tr>
+          <tr><td><strong>Solution Quality</strong></td><td>Coordination platform + equity access layer. Phone or kiosk — either works. Prioritization rubric is transparent and auditable. Redundant by design.</td></tr>
+          <tr><td><strong>Presentation &amp; Polish</strong></td><td>Air Capital palette. 7-tab navigable dashboard reading the same APIs the platform reads. Live on real API shape.</td></tr>
+          <tr><td><strong>Adaptability</strong></td><td>Native incident mode. Device-resilience on top of facility-resilience. Curveball response built into the architecture, not bolted on.</td></tr>
+          <tr><td><strong>AI Mastery</strong></td><td>Rules-based fit engine · AI-generated plain-language recommendations · AI-assisted form filling · AI translation (EN/ES native) · AI-surfaced bottlenecks and prioritization · human confirms every placement.</td></tr>
         </tbody>
       </table>
     </div>
