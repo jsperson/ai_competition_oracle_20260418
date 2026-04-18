@@ -9,9 +9,11 @@
 
 ## 1. Elevator (60 seconds)
 
-Wichita is already good at housing people — **45-day average time-to-housing vs. 176 nationally**. The city is 4× faster than the country. The failure isn't pace. It's **handoffs**: 211 refers to Open Door, Open Door refers to Second Light, Second Light refers to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are homeless by 21, largely because the identity-and-benefits handoff at the foster cliff has no closed loop.
+> *Neighbors in transition are looking for the next step toward stable housing. Housing Partners provide the homes. Navigation Partners help light the way.*
 
-**BeaconICT** — the platform the Architect team is building — closes that loop. Phone-first public intake at `/start` feeds a rules-based fit engine, every handoff is logged `pending → accepted → completed → declined (reason) → rerouted`, and an incident mode re-ranks in real time when the system strains. The Oracle track's job is to prove this layer is worth funding and to keep the access layer equitable: a **5-kiosk network** for the people who don't have phones, so the coordination platform reaches everyone — not just the ones with a charged device. Same $500K the city is already budgeting. New math on what it buys.
+Wichita is already good at housing neighbors — **45-day average time-to-housing vs. 176 nationally**. The city is 4× faster than the country. The failure isn't pace. It's **handoffs**: 211 refers a neighbor to Open Door, Open Door refers them to Second Light, Second Light refers them to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are without stable housing by 21, largely because the identity-and-benefits handoff at the foster cliff has no closed loop.
+
+**BeaconICT** — the platform the Architect team is building — closes that loop. Phone-first public intake at `/start` feeds a rules-based fit engine that matches neighbors to Housing Partners through their Navigation Partners; every handoff is logged `pending → accepted → completed → declined (reason) → rerouted`; incident mode re-ranks in real time when the system strains. The Oracle track's job is to prove this layer is worth funding and to keep the access layer equitable: a **5-kiosk network** for neighbors who don't have phones, so the coordination platform reaches everyone — not just the ones with a charged device. Same $500K the city is already budgeting. New math on what it buys.
 
 ---
 
@@ -19,19 +21,19 @@ Wichita is already good at housing people — **45-day average time-to-housing v
 
 | Headline number | Source |
 |---|---|
-| 736 people homeless (2025 PIT) | community-snapshot |
+| 736 neighbors in transition (2025 PIT) | community-snapshot |
 | **45 days** average time-to-housing in Wichita | system-description (Architect) |
 | 176 days national average time-to-housing | system-description |
 | 17 of 87 beds actually reachable after filters | shelter-inventory + operatorNotes |
-| 69% newly homeless · 2,252 first-time annually | community-snapshot |
+| 69% newly in transition · 2,252 first-time annually | community-snapshot |
 | 38% housed within a year · 80% retained at 2 years | community-snapshot |
-| 42% of foster youth homeless by 21 | transition-programs |
+| 42% of foster youth without stable housing by 21 | transition-programs |
 | "Every third 211 caller loops" | operatorNotes |
 | System status at launch | **strained** (api_system-status) |
 
 **Three diagnoses:**
 1. **Handoff failure is the bottleneck.** Wichita moves fast when handoffs work. They just don't always work. No one tracks declines, no one logs reroutes, nobody closes the loop.
-2. **Documents gate services; services gate documents.** City ID requires residency proof + weekday City Hall visit. Shelters require ID. Classic chicken-and-egg — a blocker the fit engine can surface, but only if the person can reach the system in the first place.
+2. **Documents gate services; services gate documents.** City ID requires residency proof + weekday City Hall visit. Shelters require ID. Classic chicken-and-egg — a blocker the fit engine can surface, but only if the neighbor can reach the system in the first place.
 3. **The foster cliff is predictable, and the system waits for it.** 583 youth/year is a fixed cohort. Intervention is schedulable. It isn't scheduled.
 
 ---
@@ -42,12 +44,12 @@ Wichita is already good at housing people — **45-day average time-to-housing v
 Phone-first public intake at `/start`. Six questions, no account, case code + PIN for recovery. The **fit engine** ranks Wichita's providers against the caller's actual profile (eligibility, hours, barriers, current capacity, system stress) and returns a plain-language recommendation — not "here are your options," but "CrossRoads is your best option tonight *because*..." **Closed-loop handoffs** (`pending → accepted → completed / declined / rerouted`) make every decline audit-able. **Incident mode** re-ranks when the system moves from `normal` → `strained` → `critical`. Full English + Spanish. This is the routing layer the coalition has lacked for years.
 
 ### Move 2 — Kiosk Access Layer (the equity backstop)
-5 kiosks at City Hall, Second Light, Advanced Learning Library, QuikTrip Downtown (24/7 Safe Place), CrossRoads (24/7 youth). QuikTrip + CrossRoads provide 24/7 coverage; City Hall, Second Light, and ALL stack extended daytime + evening hours. Biometric + paper-pass flow bridges the gap to permanent City ID. 2 sites inside the formal homeless-services system, 3 outside it — deliberately reaches people *before* they're deep in the navigation maze.
+5 kiosks at City Hall, Second Light, Advanced Learning Library, QuikTrip Downtown (24/7 Safe Place), CrossRoads (24/7 youth). QuikTrip + CrossRoads provide 24/7 coverage; City Hall, Second Light, and ALL stack extended daytime + evening hours. Biometric + paper-pass flow bridges the gap to permanent City ID. 2 sites inside the formal Navigation Partner network, 3 outside it — deliberately reaches neighbors *before* they're deep in the navigation maze.
 
-**The kiosks don't duplicate the phone path — they extend it.** A person without a phone, without data, or with a dead battery completes the same `/start` intake at a kiosk, receives the same case code + PIN, gets the same fit-engine recommendation, and every downstream handoff lands in the same closed-loop queue. Without this layer, BeaconICT's equity is gated by device ownership. See `feature_authentication.md`.
+**The kiosks don't duplicate the phone path — they extend it.** A neighbor without a phone, without data, or with a dead battery completes the same `/start` intake at a kiosk, receives the same case code + PIN, gets the same fit-engine recommendation, and every downstream handoff lands in the same closed-loop queue. Without this layer, BeaconICT's equity is gated by device ownership. See `feature_authentication.md`.
 
 ### Move 3 — Scheduled Foster-Youth Protocol
-Pre-enroll at DCF Independent Living intake (age 16). Milestones at 17, 18, 19, 20, 21. Kiosk enrollment or platform onboarding at exit from care = identity cliff neutralized. Blocker tasks auto-generate (ID, KanCare, benefits, BRIDGES referral) and ride the same closed-loop handoff queue. 23% reduction in youth homelessness is the national benchmark for extended foster care — this is a measurable, schedulable outcome.
+Pre-enroll at DCF Independent Living intake (age 16). Milestones at 17, 18, 19, 20, 21. Kiosk enrollment or platform onboarding at exit from care = identity cliff neutralized. Blocker tasks auto-generate (ID, KanCare, benefits, BRIDGES referral) and ride the same closed-loop handoff queue. 23% reduction in youth housing instability is the national benchmark for extended foster care — this is a measurable, schedulable outcome.
 
 ### Move 4 — Coordinated Operating Model
 The 170-org coalition already exists. Governance stays with United Way of the Plains. The platform adds: a shared intake record (code + PIN or biometric), a triage queue every partner can see, auditable decline reasons, and a weekly coalition review tied to the live dashboard.

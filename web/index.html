@@ -446,7 +446,7 @@
     <h2>Headline Numbers</h2>
     <div class="kpis">
       <div class="kpi win"><div class="label">Days to housing (Wichita)</div><div class="value">45</div><div class="sub">vs. 176 national · target &lt; 30</div></div>
-      <div class="kpi"><div class="label">Homeless (2025 PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY · 2,252 first-time/yr</div></div>
+      <div class="kpi"><div class="label">Neighbors in transition (PIT)</div><div class="value">736</div><div class="sub">+6.1% YoY · 2,252 first-time/yr</div></div>
       <div class="kpi alert"><div class="label">Reachable beds</div><div class="value">17 / 87</div><div class="sub">80% gated</div></div>
       <div class="kpi alert"><div class="label">211 loop rate</div><div class="value">~33%</div><div class="sub">Every 3rd caller never lands</div></div>
       <div class="kpi alert"><div class="label">Foster cliff at 21</div><div class="value">42%</div><div class="sub">583 KS youth age out annually</div></div>
@@ -457,11 +457,14 @@
   <section>
     <div class="panel">
       <h3 style="font-size:18px;">The Pitch</h3>
+      <p style="margin:0 0 10px; font-size:14px; color:var(--navy); font-weight:600; font-style:italic;">
+        Neighbors in transition are looking for the next step toward stable housing. Housing Partners provide the homes. Navigation Partners help light the way.
+      </p>
       <p style="margin:0; font-size:14px;">
-        Wichita is already <strong>4× faster than the country</strong> at housing people — 45-day median vs. 176 national. The failure isn't pace. It's <strong>handoffs</strong>: 211 refers to Open Door, Open Door refers to Second Light, Second Light refers to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are homeless by 21 because the identity-and-benefits handoff at the foster cliff has no closed loop either.
+        Wichita is already <strong>4× faster than the country</strong> at housing neighbors — 45-day median vs. 176 national. The failure isn't pace. It's <strong>handoffs</strong>: 211 refers a neighbor to Open Door, Open Door refers them to Second Light, Second Light refers them to CrossRoads, CrossRoads is youth-only, the adult walks away. Nobody tracks the loop. Nobody knows it happened. 583 Kansas foster youth age out each year and 42% are without stable housing by 21 because the identity-and-benefits handoff at the foster cliff has no closed loop either.
       </p>
       <p style="margin:10px 0 0; font-size:14px;">
-        <strong>BeaconICT</strong> closes the loop. Phone-first public intake at <code style="font-size:13px; background:#EEF0F3; padding:2px 6px; border-radius:4px;">/start</code> feeds a rules-based fit engine; every handoff is logged <em>pending → accepted → completed → declined (reason) → rerouted</em>; incident mode re-ranks in real time when the system strains. The Oracle track proves it's worth funding — and keeps the access layer equitable via a <strong>5-kiosk network</strong> for people without phones. Same $500K the city is already budgeting. New math on what it buys.
+        <strong>BeaconICT</strong> closes the loop. Phone-first public intake at <code style="font-size:13px; background:#EEF0F3; padding:2px 6px; border-radius:4px;">/start</code> feeds a rules-based fit engine that matches neighbors to Housing Partners through their Navigation Partners; every handoff is logged <em>pending → accepted → completed → declined (reason) → rerouted</em>; incident mode re-ranks in real time when the system strains. The Oracle track proves it's worth funding — and keeps the access layer equitable via a <strong>5-kiosk network</strong> for neighbors without phones. Same $500K the city is already budgeting. New math on what it buys.
       </p>
     </div>
   </section>
@@ -479,7 +482,7 @@
       <h3>Beds vs. Reachable Beds (by provider)</h3>
       <div id="bars"></div>
       <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
-        Capacity exists. Access doesn't. Sobriety screens, referral rules, population restrictions, and clinical-assessment waits push 80% of nominal beds out of reach for the unsheltered population showing up today. Red numbers = reachable after gates.
+        Capacity exists. Access doesn't. Sobriety screens, referral rules, population restrictions, and clinical-assessment waits push 80% of nominal beds out of reach for the neighbors showing up today. Red numbers = reachable after gates.
       </p>
     </div>
   </section>
@@ -502,7 +505,7 @@
       <div class="jam sev-mid">
         <div class="where">Mental Health Association · shelter-010</div>
         <div class="what">COMCARE clinical assessment adds 2–4 weeks to any intake</div>
-        <div>Used as an "anywhere that will take them" referral for visibly-in-crisis people; creates a steady stream of declined referrals that re-enter the 211 loop.</div>
+        <div>Used as an "anywhere that will take them" referral for neighbors visibly in crisis; creates a steady stream of declined referrals that re-enter the 211 loop.</div>
         <div class="fix">Fit engine routes only correctly-scoped referrals; mis-targeted cases flagged with decline reason and re-queued automatically.</div>
       </div>
       <div class="jam sev-hi">
@@ -514,13 +517,13 @@
       <div class="jam sev-mid">
         <div class="where">Wichita City ID · doc-001</div>
         <div class="what">Weekday 8–5 City Hall only; residency proof required</div>
-        <div>ID gates shelter; shelter gates ID. Unsheltered people can't document Wichita residency. Classic chicken-and-egg, and the system's top-named friction point.</div>
+        <div>ID gates shelter; shelter gates ID. Neighbors without shelter can't document Wichita residency. Classic chicken-and-egg, and the system's top-named friction point.</div>
         <div class="fix">Kiosk enrollment captures biometric + prints same-day paper pass. Permanent City ID follows through normal municipal workflow — we don't fight the city for the credential.</div>
       </div>
       <div class="jam sev-mid">
         <div class="where">KanCare enrollment · doc-005</div>
         <div class="what">21-day processing + auto-disenrollment on every address change</div>
-        <div>Address instability is the leading cause of coverage loss — and unhoused people move often. Notices go to the prior address. Care lapses.</div>
+        <div>Address instability is the leading cause of coverage loss — and neighbors in transition move often. Notices go to the prior address. Care lapses.</div>
         <div class="fix">BeaconICT case record becomes the durable identity — downstream benefits reference the case profile (phone recovery or biometric), not a physical mail destination. Blocker task auto-fires when coverage lapse risk spikes.</div>
       </div>
       <div class="jam sev-mid">
@@ -554,7 +557,7 @@
 
   <section>
     <h2>Kiosk Access Layer · 5 Sites</h2>
-    <p class="lede">The phone-first platform is the primary channel. These 5 kiosks are the equity backstop — for people without phones, without data, or without a charged device. Same intake, same fit engine, same case record.</p>
+    <p class="lede">The phone-first platform is the primary channel. These 5 kiosks are the equity backstop — for neighbors without phones, without data, or without a charged device. Same intake, same fit engine, same case record.</p>
     <div class="sites">
       <div class="site"><div class="idx">#1</div><div class="name">City Hall</div><div class="role">ID workflow anchor — closes the loop on permanent Wichita City ID</div><span class="hrs">M–F 8–5</span></div>
       <div class="site"><div class="idx">#2</div><div class="name">Second Light</div><div class="role">HMIS integration · biggest data-leverage site</div><span class="hrs">M–F 9–5</span></div>
@@ -563,13 +566,13 @@
       <div class="site"><div class="idx">#5</div><div class="name">CrossRoads</div><div class="role">Transition-age youth · foster-cliff coverage</div><span class="hrs alive">24 / 7</span></div>
     </div>
     <p style="font-size:12px; color: var(--muted); margin-top: 14px;">
-      2 sites inside the formal homeless-services system (Second Light, CrossRoads), 3 outside (City Hall, QuikTrip, ALL). QuikTrip + CrossRoads carry 24/7; the other three stack extended daytime hours. No single point of failure.
+      2 sites inside the formal Navigation Partner network (Second Light, CrossRoads), 3 outside (City Hall, QuikTrip, ALL). QuikTrip + CrossRoads carry 24/7; the other three stack extended daytime hours. No single point of failure.
     </p>
   </section>
 
   <section>
     <h2>Two Front Doors · One Case Record</h2>
-    <p class="lede">Same intake, same fit engine, same closed-loop handoff queue. The access path adapts to the person — the system doesn't care which door they used.</p>
+    <p class="lede">Same intake, same fit engine, same closed-loop handoff queue. The access path adapts to the neighbor — the system doesn't care which door they used.</p>
 
     <div class="panel" style="margin-bottom: 14px;">
       <h3 style="font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--navy); color:white; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">A</span> Phone Path · Primary Channel</h3>
@@ -607,7 +610,7 @@
 <div class="tab" id="prioritization">
   <section>
     <h2>Prioritization Model</h2>
-    <p class="lede">The platform's fit engine ranks <em>which provider</em> is the best match for a given person. This prioritization model handles the harder question: when reachable beds are fewer than people waiting, <em>which person goes first, and why</em>. Six transparent factors every partner can see and audit. AI surfaces the top candidates; a human case manager confirms every placement.</p>
+    <p class="lede">The platform's fit engine ranks <em>which Housing Partner</em> is the best match for a given neighbor. This prioritization model handles the harder question: when reachable beds are fewer than neighbors waiting, <em>which neighbor goes first, and why</em>. Six transparent factors every partner can see and audit. AI surfaces the top candidates; a Navigation Partner case manager confirms every placement.</p>
   </section>
 
   <section>
@@ -639,7 +642,7 @@
         <div class="why">Vulnerability (child, household) + medium duration. Flex fund diversion candidate, not bed.</div>
       </div>
       <div class="score-row">
-        <div class="who"><strong>Case C:</strong> 45-yo single adult, chronically homeless 400+ nights, KanCare lapsed, HumanKind PSH declined 3x</div>
+        <div class="who"><strong>Case C:</strong> 45-yo single adult, chronically without shelter 400+ nights, KanCare lapsed, HumanKind PSH declined 3x</div>
         <div class="s hi">88</div>
         <div class="why">Chronicity + re-entry + doc-gate. PSH re-queue with case-management support; bridge motel.</div>
       </div>
@@ -675,14 +678,14 @@
   <section>
     <div class="two-col">
       <div class="panel">
-        <h3>Foster Homelessness by Age</h3>
+        <h3>Foster Cliff by Age</h3>
         <div class="cliff">
           <div class="col"><div class="bar2" style="height: 34%;"><div class="pct">17%</div></div><div class="age">Age 17</div></div>
           <div class="col"><div class="bar2" style="height: 58%;"><div class="pct">29%</div></div><div class="age">Age 19</div></div>
           <div class="col"><div class="bar2" style="height: 84%;"><div class="pct">42%</div></div><div class="age">Age 21</div></div>
         </div>
         <p style="font-size:12px; color: var(--muted); margin-top: 18px;">
-          Midwest Study national rate: 36% homeless by 26. Wichita's 42% by 21 outpaces it. Benchmark: extended foster care = <strong>23% reduction</strong>.
+          Midwest Study national rate: 36% without stable housing by 26. Wichita's 42% by 21 outpaces it. Benchmark: extended foster care = <strong>23% reduction</strong>.
         </p>
       </div>
       <div class="panel">
@@ -814,14 +817,14 @@
         Current emergency-service floor in Wichita (conservative Douglas County KS benchmark):
       </p>
       <div style="display:flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 12px 0;">
-        <div style="flex: 0 0 auto;"><div style="font-size:46px; font-weight:800; color:var(--red);">~$5.15M</div><div style="font-size:12px; color:var(--muted);">per year, just to keep 736 people unstable</div></div>
+        <div style="flex: 0 0 auto;"><div style="font-size:46px; font-weight:800; color:var(--red);">~$5.15M</div><div style="font-size:12px; color:var(--muted);">per year, just to keep 736 neighbors in transition</div></div>
         <div style="flex: 1; min-width: 260px; font-size:13px; color: var(--ink);">
-          736 people × $7,000/yr (DG County floor) = $5.15M. Breakdown at national benchmarks:
+          736 neighbors × $7,000/yr (DG County floor) = $5.15M. Breakdown at national benchmarks:
           <ul style="margin:6px 0 0 18px;">
-            <li>$35K–$150K/yr per person unhoused (sustaining)</li>
-            <li>$13K–$25K/yr per person housed (Housing First)</li>
-            <li>Net savings: $10K–$125K/yr per person housed</li>
-            <li>Homeless = 14.5–17.5% of Douglas County jail bed-days</li>
+            <li>$35K–$150K/yr per neighbor in transition (sustaining)</li>
+            <li>$13K–$25K/yr per neighbor housed (Housing First)</li>
+            <li>Net savings: $10K–$125K/yr per neighbor housed</li>
+            <li>Neighbors in transition = 14.5–17.5% of Douglas County jail bed-days</li>
           </ul>
         </div>
       </div>
