@@ -2,7 +2,7 @@
 
 > **Result: 2nd place.** Wichita Regional AI Prompt Championship, held at Groover Labs on **2026-04-18**. Team competed across three tracks (Architect / Muse / Oracle); this repo is the Oracle track framework and artifacts.
 
-**🔗 Final pitch page (live on Vercel): [beaconict-pitch.vercel.app](https://beaconict-pitch.vercel.app)**
+**🔗 Live Oracle dashboard (final deliverable): [web-ten-lovat-37.vercel.app](https://web-ten-lovat-37.vercel.app)** — reads the challenge APIs in real time; toggle bottom-right swaps 09:00 baseline ↔ 13:00 incident.
 
 The Oracle track built the **dashboard, operating model, and business case** for a $500K / 90-day civic pilot addressing Wichita's homelessness transition system. The product — built jointly across all three tracks — was **BeaconICT**, a coordination platform that closes the loop on handoffs between Navigation Partners and Housing Partners in Wichita's existing 170-org coalition.
 
