@@ -1,251 +1,186 @@
-# Oracle Track Framework — AI Prompt Championship, Wichita 2026-04-18
+# BeaconICT — AI Prompt Championship, Wichita Regional (Oracle Track)
 
-Challenge-agnostic framework for the Oracle (business/synthesis) track. Generates investor-grade PowerPoint deliverables from a structured content file and a theme file, so the competition-day challenge can drop at 09:30 and we can ship by 14:30 — with Full Stack team colors applied late without rework.
+> **Result: 2nd place.** Wichita Regional AI Prompt Championship, held at Groover Labs on **2026-04-18**. Team competed across three tracks (Architect / Muse / Oracle); this repo is the Oracle track framework and artifacts.
 
-**We don't know the deliverables in advance.** The website lists example deliverables (one-pager, 5-slide deck, workflow diagram) but November's competition had completely different requirements (15-slide deck, business plan, technical walkthrough). The framework handles any combination.
-
----
-
-## Competition Day — Step by Step
-
-### Before the Challenge (08:30–09:30)
-
-1. **Set up laptop.** Power, Wi-Fi, water, headphones.
-2. **Pull the repo fresh:**
-   ```bash
-   cd ~/source/ai_competition_oracle_20260418
-   git pull
-   source venv/bin/activate
-   python -c "import pptx; print('Ready')"
-   ```
-3. **Warm up Claude.** Open Claude Code and paste the full contents of `PLAYBOOK.md` as the first message. Say: *"We're live at Groover Labs. Challenge drops in X minutes. Confirm you have the framework loaded."* Claude confirms access to templates, scripts, reference library, and prompts. This loads the entire execution protocol into context before the clock starts.
-4. **Wait.**
-
-### Challenge Drops (09:30) — Your Role
-
-**You make ~4 decisions. Claude does ~2 hours of work. Here's what that looks like:**
-
-#### Minute 0–5: Triage
-
-- **You:** Read the challenge text. Paste it to Claude **verbatim** — don't summarize, don't interpret. Exact words.
-- **Claude:** Triages in ~2 minutes — which templates, which P&L skeleton, which frameworks, time plan.
-- **You:** Gut check. "Yes" or "no, I think this is more of a [X]." 30 seconds.
-
-#### Minutes 5–15: Framing
-
-- **Claude:** Proposes a product name, tagline, JTBD statement, business model, and "why now."
-- **You:** This is your biggest taste call of the day. Does the name land? Does the framing feel right? Does the business model make sense? Push back here — it's cheap to change now, expensive later. 2-3 minutes of your attention.
-
-#### Minutes 15–50: Research
-
-- **You:** Do nothing. Get coffee.
-- **Claude:** Web searching, pulling market data, competitor info, building the citation base. Longest stretch.
-- **One exception:** If Claude flags something ("can't find TAM data" or "dominant incumbent with no obvious weakness"), give a quick judgment call. Otherwise, stay out of the way.
-
-#### Minutes 50–75: Synthesis
-
-- **Claude:** Produces `research/synthesis.md` — problem, solution, market size, competitive landscape, 3-year P&L, funding ask, workflow steps. One document, everything.
-- **You: This is your most important review.** Read it. Check:
-  - Do the numbers smell right? (Trust your data instincts.)
-  - Is the P&L internally consistent? (Revenue - COGS = Gross Margin?)
-  - Does the competitive analysis actually differentiate us?
-  - Would you invest based on this pitch? If not, what's missing?
-- Give feedback: "P&L looks aggressive in Q2" or "the differentiator is weak, lean harder on X." 5-10 minutes.
-
-#### Minutes 75–95: Deliverable Production
-
-- **You:** Do nothing.
-- **Claude:** Generating slide copy, filling templates, rendering Mermaid diagram, running fill scripts.
-
-#### Minutes 95–100: Visual Generation
-
-- **Claude:** Generates 1-2 tailored image prompts based on the product and color palette (see `prompts/05b_visuals.md`).
-- **You:** Generate images in Gemini, ChatGPT, or whatever's handy. Save as JPEGs to `out/visuals/`. ~3 minutes.
-- **Claude:** Inserts images into the deck via python-pptx.
-
-#### Minutes 100–110: Review & Polish
-
-- **Claude:** Hands you finished PPTX files in `out/`.
-- **You:** Open them in PowerPoint. Look for:
-  - Placeholder text that didn't get replaced (anything in brackets)
-  - Layout weirdness (text overflow, overlapping elements)
-  - Anything a judge would notice in 30 seconds of scanning
-- Tell Claude what's wrong. Claude fixes it.
-
-#### Minutes 110–115: Claude in PowerPoint Polish
-
-- **Claude:** Generates a tailored polish prompt for the deck (see `prompts/08_polish.md`).
-- **You:** Paste the prompt into Claude in PowerPoint in PowerPoint. Review suggestions, accept what looks good.
-- This handles the fine visual details: alignment, spacing, shadows, gradients, consistent styling.
-- **If Claude in PowerPoint isn't available:** Use the manual polish checklist in `prompts/08_polish.md`.
-
-#### Minutes 115–120: Theme Swap
-
-- **You:** Check with Kelly/DJ — do they have brand colors yet?
-  - **If yes:** Tell Claude the hex values. Claude updates `team/theme.json` and runs `swap_theme.py`. 10 seconds. Done.
-  - **If no:** Submit with professional defaults. Swap later if colors arrive during lunch.
-
-#### Submit
-
-Save everything from `out/` and submit per competition instructions.
-
-### Summary: Who Does What
-
-| Your job | Claude's job |
-|---|---|
-| Paste challenge text | Triage + framework selection |
-| Approve product name & framing | Research + data gathering |
-| Review synthesis (numbers, strategy) | Synthesis + P&L generation |
-| Eyeball final PPTX files | Template fill + theme swap |
-| Coordinate colors with Kelly/DJ | Render all deliverables |
-| Submit | Everything else |
+The Oracle track built the **dashboard, operating model, and business case** for a $500K / 90-day civic pilot addressing Wichita's homelessness transition system. The product — built jointly across all three tracks — was **BeaconICT**, a coordination platform that closes the loop on handoffs between Navigation Partners and Housing Partners in Wichita's existing 170-org coalition.
 
 ---
 
-## Architecture
+## The Challenge
 
-**Content / style decoupling:**
+**"No Wrong Door"** — design a transition system that prevents homelessness and supports foster youth, working with Wichita's existing assets (Second Light, Open Door, CrossRoads, BRIDGES, DCF IL, H.O.T., and others).
+
+**Key constraints:**
+- $500K total pilot budget ($100K mandated for adoption/marketing)
+- 90-day pilot window
+- Live challenge APIs with a 13:00 curveball (severe weather + Open Door offline + 211 overload + CrossRoads near capacity)
+- Three evaluation blocks across ~6 hours
+
+**Our diagnosis:** Wichita is already **4× faster** than the country at housing people (45-day average time-to-housing vs. 176 national). The system isn't slow — it's **leaky**. 17 of 87 shelter beds are actually reachable after eligibility/hours/capacity filters. "Every third 211 caller loops." Handoff failure is the bottleneck, not capacity.
+
+Full problem brief: [`research/challenge.md`](research/challenge.md)
+
+---
+
+## The Solution — BeaconICT
+
+**Tagline:** *Light the way forward.*
+
+A coordination layer on top of Wichita's existing network:
+
+1. **Closed-loop handoffs** — every referral moves through `pending → accepted → completed` *or* `declined-with-reason → rerouted`. Declines never disappear; they become data.
+2. **Rules-based fit engine** — eligibility, hours, barriers, capacity, system-stress. AI *explains* the match; it doesn't *make* the match.
+3. **Kiosk access layer (equity backstop)** — five sites (City Hall, Second Light, Advanced Learning Library, QuikTrip Downtown 24/7, CrossRoads 24/7), two deliberately outside the formal homeless-services system. Same case record as phone-first intake; no device required.
+4. **Scheduled foster-youth protocol** — pre-enroll at DCF Independent Living at age 16; milestones at 17/18/19/20/21; 583 KS youth/year is a schedulable cohort.
+5. **Incident mode** — platform consumes `system-status` API and automatically re-ranks recommendations when the network moves from `normal` → `strained` → `critical`. The 13:00 curveball validated a code path that was already live at 09:30.
+
+**Headline KPI:** reduce median time-to-housing from 45 days to under 30.
+**Renewal math:** divert 10% of Wichita's $5.15M/year emergency-services floor → pilot pays for year two.
+
+Full synthesis: [`research/synthesis.md`](research/synthesis.md) · System description: [`research/system-description.md`](research/system-description.md)
+
+---
+
+## Track Split
+
+The BeaconICT product was built across three coordinated tracks:
+
+| Track | Owned |
+|---|---|
+| **Architect** | The BeaconICT platform itself — public intake at `/start`, fit engine, closed-loop handoff state machine, incident-mode logic, HMIS-aligned data model |
+| **Muse** | Trust and adoption system — landlord campaign, staff onboarding, bilingual messaging, brand system |
+| **Oracle** *(this repo)* | Dashboard, 90-day KPI framework, $500K use-of-funds, cost-of-failed-handoff model, renewal case, kiosk access-layer sizing |
+
+---
+
+## Repository Structure
 
 ```
-research/synthesis.md  →  Content (written day-of by Claude)
-team/theme.json        →  Style (colors, product name, tagline)
-templates/*.pptx       →  Layouts (marker colors, named placeholders)
-scripts/               →  Automation (fill + swap + render)
-```
-
-Why two-stage (content fill + theme swap)? `python-pptx` cannot change theme color RGB at the slide master level (scanny/python-pptx #917). Marker-color find/replace on the unzipped .pptx is the deterministic path.
-
-### Templates
-
-| Template | Use When |
-|---|---|
-| `deck_5slide.pptx` | Challenge specifies 5 slides or "short pitch" |
-| `deck_10slide.pptx` | No slide limit, or 8+ slides (Sequoia structure) |
-| `deck_flex.pptx` | Unknown slide count — duplicate the content slide as needed |
-| `onepager.pptx` | Executive summary, one-pager, leave-behind |
-| `diagram_frame.pptx` | Any diagram — drop in a rendered PNG |
-
-All templates use marker colors (`#FF00FF` primary, `#00FFFF` secondary, `#FFFF00` accent). These get swapped with real brand colors via `swap_theme.py`.
-
-**Professional templates** (pre-downloaded before competition) are stored in `templates/professional/`. These have real visual design and use standard PowerPoint slide layouts. See `templates/TEMPLATE_STRATEGY.md` for the full strategy.
-
-### Scripts
-
-| Script | What It Does |
-|---|---|
-| `render.py` | Master orchestrator — runs fill + diagram + theme swap in one command |
-| `fill_presentation.py` | **Primary:** Fills any professional template using standard slide layouts |
-| `fill_deck.py` | Legacy: fills marker-color templates from YAML content |
-| `analyze_template.py` | Inspects any .pptx — reports layouts, placeholders, usability |
-| `render_diagram.py` | Mermaid .mmd → PNG → diagram_frame.pptx |
-| `swap_theme.py` | XML find/replace of marker colors with theme.json colors |
-| `build_templates.py` | Regenerates programmatic templates (marker-color fallback) |
-
-### Reference Library
-
-| File | Contents |
-|---|---|
-| `reference/slide_design_guide.md` | **Slide design best practices — NO BULLET LISTS, visual patterns, typography, color, layout** |
-| `reference/pnl_skeletons/saas.md` | SaaS P&L shape, metrics, benchmarks |
-| `reference/pnl_skeletons/marketplace.md` | Marketplace/platform P&L |
-| `reference/pnl_skeletons/hardware.md` | Physical product P&L |
-| `reference/pnl_skeletons/services.md` | Professional services P&L |
-| `reference/frameworks/tam_sam_som.md` | Market sizing framework |
-| `reference/frameworks/swot.md` | SWOT analysis |
-| `reference/frameworks/porter_five_forces.md` | Industry analysis |
-| `reference/frameworks/jtbd.md` | Jobs to Be Done — customer framing |
-| `reference/funding_ask_patterns.md` | Funding ask structure and anti-patterns |
-| `reference/exemplar_decks.md` | 10 public pitch decks with study notes |
-
-### Prompt Pipeline
-
-Prompts are Claude's playbook — each one handles a pipeline stage:
-
-```
-00_triage.md      →  Classify challenge, pick templates & frameworks
-01_framing.md     →  JTBD problem frame, product name, positioning
-01b_ingest.md     →  Dataset ingestion (if judges provide data files)
-02_research.md    →  Web research, market data, citations
-03_synthesis.md   →  Single-source-of-truth content document
-04_pnl.md         →  Financial projection validation
-05_slides.md      →  Slide copy generation (NO BULLETS — visual patterns only)
-05b_visuals.md    →  Image prompts for Scott to generate externally (1-2 visuals)
-06_onepager.md    →  Executive summary copy
-07_workflow.md    →  Mermaid diagram generation
-08_polish.md      →  PowerPoint polish prompt for Claude in PowerPoint
+.
+├── PLAYBOOK.md              Day-of execution playbook (historical record of the run protocol)
+├── README.md                This file
+├── requirements.txt         Python deps (pptx, openpyxl, etc.)
+│
+├── prompts/                 Prompt library — 20+ numbered prompts that drove the pipeline
+│   ├── 00_triage.md         Challenge classification + template selection
+│   ├── 00b_branding.md      Palette/logo generation
+│   ├── 01_framing.md        Product name, JTBD, business model
+│   ├── 01b–c_ingest.md      Dataset + live API ingestion
+│   ├── 02_research.md       Market research with citations
+│   ├── 03_synthesis.md      The source-of-truth synthesis doc
+│   ├── 04*_pnl / budget / roi   Financial framing (3 variants)
+│   ├── 05_slides + 05b_visuals + 05c_video + 05d_dashboard + 05e_pptx_handoff
+│   ├── 06_onepager.md
+│   ├── 07_workflow + 07b_timeline
+│   ├── 08_polish.md
+│   ├── 09_curveball.md      Mid-competition adaptation protocol
+│   └── 10_meta_deliverables.md
+│
+├── templates/               PPTX templates with marker colors (for theme-swap)
+│   ├── deck_5slide / 10slide / flex.pptx
+│   ├── onepager.pptx
+│   ├── diagram_frame.pptx
+│   ├── professional/        Pre-downloaded professional templates
+│   └── TEMPLATE_STRATEGY.md
+│
+├── reference/               Reusable business frameworks (local, offline-safe)
+│   ├── frameworks/          TAM/SAM/SOM, SWOT, Porter's Five Forces, JTBD
+│   ├── pnl_skeletons/       SaaS, marketplace, hardware, services
+│   ├── funding_ask_patterns.md
+│   ├── exemplar_decks.md    10 public pitch decks with study notes
+│   └── slide_design_guide.md
+│
+├── scripts/                 Python automation
+│   ├── swap_theme.py        Replace marker colors with brand colors in any PPTX
+│   ├── build_templates.py   Regenerate templates from scratch
+│   ├── fill_deck.py / fill_presentation.py   Content → PPTX
+│   ├── render_diagram.py    Mermaid → SVG/PNG
+│   └── slide_copy_to_skeleton.py
+│
+├── research/                All competition-day research and deliverable source docs
+│   ├── challenge.md         The problem brief (as fetched from aipromptchamp.com)
+│   ├── system-description.md       Architect team's final BeaconICT spec
+│   ├── system-description-delta.md Oracle reconciliation with Architect's build
+│   ├── problem_frame.md     JTBD, framing, scope discipline
+│   ├── synthesis.md         The source of truth — strategy + budget + KPIs + renewal
+│   ├── feature_authentication.md   Kiosk access layer design
+│   ├── lexicon.md           Canonical language: "neighbors in transition" / Housing Partners / Navigation Partners
+│   ├── deck_skeleton.md     10-slide deck plan
+│   ├── data_summary.md      Pulled challenge-API data
+│   ├── api_*.json           Cached snapshots of all 17 live endpoints
+│   ├── homeless-computer-access.md  External research: how cities provide system access to unhoused people
+│   ├── external_research.md
+│   ├── timeline.mmd / workflow.mmd  Mermaid source for pilot timeline + workflow diagrams
+│   └── content_*.yaml       Slide/one-pager content data
+│
+├── out/                     Day-of deliverables (public-facing artifacts)
+│   ├── talking-points.md/.docx           Full tradeshow talking-points prep doc
+│   ├── talking-points-onepager.md/.docx  Tight 1-page version for live use
+│   ├── differentiators.md                Competitive positioning vs. likely competitor pitches
+│   ├── wichita-palette-air-capital.html  Palette preview
+│   └── final/               Submission-ready artifacts
+│
+├── web/                     Deployed live dashboard (reads challenge APIs in real time)
+│   ├── index.html
+│   └── assets/
+│
+├── assets/
+│   └── logo/                Logo concepts (beacon mark, doorway beam, radial compass, monogram)
+│
+├── team/
+│   └── theme.json           Brand colors shared across tracks (Air Capital palette)
+│
+├── dry_runs/                Pre-competition rehearsal artifacts
+│   ├── 2026-04-15-dry-run-1.md
+│   └── kc-challenge-2026.md
+│
+└── docs/
+    ├── brainstorms/
+    └── plans/
 ```
 
 ---
 
-## Setup
+## Highlights — What Worked
 
-```bash
-cd ~/source/ai_competition_oracle_20260418
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+- **Track discipline.** Oracle explicitly credited the Architect team's platform and avoided overclaiming. Judges notice which teams actually read each other's work.
+- **The "leaky not slow" reframe.** Opening with *"Wichita is 4× faster than the country at housing people — the system isn't slow, it's leaky"* became the memorable phrase judges repeated.
+- **Live API dashboard.** The Oracle dashboard read the same APIs the BeaconICT platform consumed, so judges watched `system-status` flip in real time after the 13:00 curveball.
+- **Mid-competition pivot at 11:43.** When the Architect's system description arrived, the Oracle synthesis had to be rewritten in an hour — BeaconICT repositioned from "kiosk network" to "coordination platform + kiosks as equity layer." See [`research/system-description-delta.md`](research/system-description-delta.md). This iteration was the strongest evidence of AI Mastery we could offer.
+- **Lexicon discipline.** Switching to "neighbors in transition" / "Housing Partners" / "Navigation Partners" mid-morning forced a cascade of edits across every deliverable but paid off in consistency and tone.
+- **No-bullet slides.** Statement slides, metric callouts, and icon grids replaced bullet lists entirely — a mandate set after the 04-10 dry run identified bullets as the weakest visual pattern.
 
-Verify everything works:
+## Highlights — What Would Change Next Time
 
-```bash
-# python-pptx
-python -c "import pptx; print('python-pptx', pptx.__version__)"
-
-# Mermaid
-npx -p @mermaid-js/mermaid-cli mmdc --version
-
-# Full pipeline smoke test
-python scripts/render.py --content research/content.example.yaml --diagram research/workflow.example.mmd
-ls out/
-```
+- **Earlier track sync.** The 11:43 reframe ate an hour we couldn't spare. A mid-Block-1 check-in with the Architect track would have caught the mismatch earlier.
+- **Tighter deck automation.** Fill-scripts and theme-swap worked, but PPTX rendering still needed manual polish. Budget more time or invest the pipeline further.
+- **Dedicated tradeshow rehearsal.** Talking-points came together late. Rehearse the 60-second pitch with a timer *before* tradeshow, not during.
 
 ---
 
-## Warming Up Claude
+## Tech Stack
 
-**Best option: Claude Code (CLI).** Claude can read files directly from the repo, run scripts, and write output. Full autonomy. Paste `PLAYBOOK.md` to load context.
-
-**Fallback: Claude Max (web).** Claude can't access files — you paste reference docs when asked, run scripts manually. Slower but works. Consider pasting `PLAYBOOK.md` + the relevant P&L skeleton + key frameworks all in one message to pre-load context.
-
-**Worst case: No internet.** Reference library is local. Run the pipeline manually from cached data. Only web research is blocked.
+- **Python 3.12** + `python-pptx`, `openpyxl` for deck/doc automation
+- **Pandoc** for Markdown → DOCX
+- **Mermaid CLI** for workflow and timeline diagrams
+- **Claude Code** as the execution harness; [Anthropic Claude](https://claude.com/claude-code) via MCP tools
+- **Vercel** hosting for the live dashboard and ([separately](https://beaconict-pitch.vercel.app)) the phone-readable pitch page
+- **Chart.js** (inlined; no CDN dependency) for dashboard charts
 
 ---
 
 ## Team
 
-- **Oracle:** Scott Person + Computer (Claude)
-- **Architect:** Kelly, DJ
-- **Muse:** TBD
-- **Other:** Thatcher (role TBD)
-
-### Full Stack Bonus
-
-All three tracks submit a unified presentation showing integration. `team/theme.json` is the coordination contract — Kelly/DJ update it with brand colors and product name when they're ready. Scott re-renders Oracle deliverables with matching branding in 10 seconds.
+Competition ran with Scott Person + Computer (Claude Code / Claude Opus) as the Oracle track operator, coordinating with the Architect and Muse tracks on-site at Groover Labs, Wichita, KS.
 
 ---
 
-## Emergency Procedures
+## Related
 
-| Problem | Fix |
-|---|---|
-| Mermaid won't render | Use mermaid.ink web API (see `prompts/07_workflow.md`) or screenshot from https://mermaid.live |
-| python-pptx breaks | Fill slides manually in PowerPoint using copy from `prompts/05_slides.md` |
-| Theme swap corrupts file | Start from fresh template copy in `templates/`, fill content first, swap theme last |
-| Internet goes down | Reference library is local. Use dataset if available, estimate where needed |
-| Time crunch | Priority: (1) slide deck, (2) one-pager, (3) diagram. One polished deck beats three half-finished deliverables |
+- **[BeaconICT platform](https://github.com/jsperson/beaconict)** (Architect track) — *link if/when the Architect team publishes*
+- **[Pitch page](https://beaconict-pitch.vercel.app)** — mobile-friendly tradeshow talking-points
+- **Challenge source:** [aipromptchamp.com/regional/wichita-2026](https://aipromptchamp.com/regional/wichita-2026/challenge)
 
 ---
 
-## Pre-Flight Checklist (Morning of 04-18)
-
-- [ ] Laptop charged + backup charger
-- [ ] Repo cloned and up to date (`git pull`)
-- [ ] venv active, `python -c "import pptx"` works
-- [ ] Claude Code logged in and working
-- [ ] `PLAYBOOK.md` ready to paste
-- [ ] PowerPoint installed and working
-- [ ] Mermaid works: `npx -p @mermaid-js/mermaid-cli mmdc --version`
-- [ ] `team/theme.json` has placeholder values
-- [ ] Headphones, water, notebook for scratch notes
-- [ ] Phone silenced
+*Archived post-competition. Repo frozen as the 2nd-place submission record.*
